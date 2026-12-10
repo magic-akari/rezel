@@ -20,7 +20,7 @@ import (
 )
 
 const (
-	requiredGoVersion = "go1.26.3"
+	requiredGoVersion = "go1.27.5"
 	snapshotSchema    = "rezel.go-parser-reference-snapshot.v1"
 	stdlibSchema      = "rezel.go-stdlib-ast-fingerprints.v1"
 	fnvPrime          = uint64(0x0000_0100_0000_01b3)

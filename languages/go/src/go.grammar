@@ -48,7 +48,7 @@ ParameterizedType { typeName TypeArgs }
 
 TypeArgs[@dynamicPrecedence=2] { "[" commaSep1<type> "]" }
 
-TypeParams[@dynamicPrecedence=-1] { "[" commaSep1<TypeParam> "]" }
+TypeParams[@dynamicPrecedence=-1] { "[" commaSep1<TypeParam> typeCloseBracket }
 
 TypeParam { typeName ("," typeName)* typeElem }
 
@@ -67,8 +67,8 @@ type[@isGroup=Type] {
 
 literalType {
   StructType { kw<"struct"> StructBody { "{" (FieldDecl semi)* "}" } } |
-  ArrayType { "[" expr "]" type } |
-  SliceType { "[" "..."? "]" type } |
+  ArrayType { "[" expr typeCloseBracket type } |
+  SliceType { "[" "..."? typeCloseBracket type } |
   MapType { kw<"map"> "[" type "]" type } |
   typeName |
   ParameterizedType
@@ -107,7 +107,7 @@ shortVarDecl[@name=VarDecl] { idList ~shortvar ":=" exprList }
 
 FunctionDecl { kw<"func"> DefName TypeParams? signature Block? }
 
-MethodDecl { kw<"func"> Parameters FieldName signature Block? }
+MethodDecl { kw<"func"> Parameters FieldName TypeParams? signature Block? }
 
 ImportSpec { ("." | DefName)? String }
 ImportDecl { kw<"import"> (ImportSpec | SpecList<ImportSpec>) }
@@ -268,6 +268,8 @@ star[@name="*"] { "*" }
 }
 
 @external tokens SEMICOLON from "./tokens" { insertedSemi }
+
+@external tokens TYPE_CLOSE_BRACKET from "./tokens" { typeCloseBracket[@name="]"] }
 
 @external tokens INDEX_TYPE from "./tokens" { indexTypeStart }
 

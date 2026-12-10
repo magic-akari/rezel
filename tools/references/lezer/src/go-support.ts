@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 
 import type { NodePropSource } from "@lezer/common";
 import { buildParser } from "@lezer/generator";
-import { ContextTracker, ExternalTokenizer, type InputStream, type Stack } from "@lezer/lr";
+import { ContextTracker, ExternalTokenizer, type InputStream } from "@lezer/lr";
 
 interface BuildGoParserOptions {
 	grammar: string;
@@ -24,6 +24,7 @@ const ASTERISK = 42;
 const CLOSE_PAREN = 41;
 const CLOSE_BRACE = 125;
 const OPEN_BRACKET = 91;
+const CLOSE_BRACKET = 93;
 const LESS_THAN = 60;
 const MINUS = 45;
 
@@ -41,6 +42,7 @@ const TRACKED_TERM_NAMES = [
 	"fallthrough",
 	"closeParen",
 	"closeBracket",
+	"typeCloseBracket",
 	"closeBrace",
 ] as const;
 
@@ -59,9 +61,20 @@ export function buildGoParser(options: BuildGoParserOptions): ReturnType<typeof 
 					const insertedSemi = requiredTerm(terms, "insertedSemi");
 					return new ExternalTokenizer(
 						(input, stack) => {
-							scanSemicolon(input, stack, insertedSemi);
+							if (insertsSemicolon(input, stack.context === true, 0)) input.acceptToken(insertedSemi, 0);
 						},
 						{ contextual: true },
+					);
+				}
+				case "TYPE_CLOSE_BRACKET": {
+					const typeCloseBracket = requiredTerm(terms, "typeCloseBracket");
+					return new ExternalTokenizer(
+						(input) => {
+							if (input.peek(0) === CLOSE_BRACKET && !insertsSemicolon(input, true, 1)) {
+								input.acceptToken(typeCloseBracket, 1);
+							}
+						},
+						{ extend: true },
 					);
 				}
 				case "INDEX_TYPE": {
@@ -147,8 +160,8 @@ function skipGoTrivia(input: InputStream, initial: number): number {
 	}
 }
 
-function scanSemicolon(input: InputStream, stack: Stack, insertedSemi: number): void {
-	let scan = 0;
+function insertsSemicolon(input: InputStream, context: boolean, initial: number): boolean {
+	let scan = initial;
 	for (;;) {
 		const next = input.peek(scan);
 		if (next === SPACE || next === TAB) {
@@ -158,28 +171,17 @@ function scanSemicolon(input: InputStream, stack: Stack, insertedSemi: number): 
 
 		const lineEnd = next < 0 || next === NEWLINE || next === CARRIAGE_RETURN;
 		const lineComment = next === SLASH && input.peek(scan + 1) === SLASH;
-		if (stack.context === true && (lineEnd || lineComment)) {
-			input.acceptToken(insertedSemi, 0);
-			return;
-		}
+		if (lineEnd || lineComment) return context;
 
 		const blockComment = next === SLASH && input.peek(scan + 1) === ASTERISK;
 		if (blockComment) {
 			const result = scanBlockComment(input, scan);
-			if (result.containsLineEnd) {
-				if (stack.context === true) {
-					input.acceptToken(insertedSemi, 0);
-				}
-				return;
-			}
+			if (result.containsLineEnd) return context;
 			scan = result.after;
 			continue;
 		}
 
-		if (next === CLOSE_PAREN || next === CLOSE_BRACE) {
-			input.acceptToken(insertedSemi, 0);
-		}
-		return;
+		return next === CLOSE_PAREN || next === CLOSE_BRACE;
 	}
 }
 

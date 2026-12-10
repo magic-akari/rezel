@@ -26,6 +26,10 @@
 			"source": "package nested\n\ntype Pair[A, B any] struct{}\ntype Triple[A, B, C any] struct{}\nvar _ = Triple[Pair[int, string], Pair[byte, rune], Pair[bool, error]]{}\n"
 		},
 		{
+			"id": "generic-method",
+			"source": "package methods\n\ntype Box[T any] struct { Value T }\nfunc (box Box[T]) Map[U any](transform func(T) U) U { return transform(box.Value) }\n"
+		},
+		{
 			"id": "unicode-and-lexical-boundaries",
 			"source": "package 字符\n\nconst (\n\tdecimal = 1_000_000\n\tbinary = 0b1010_0011\n\toctal = 0o755\n\thex = 0x1f_ff\n\tfloating = 0x1.fp3\n\timaginary = 2.5i\n\tchar = '界'\n\ttext = \"héllo 😀\"\n\traw = `line\n文本`\n)\nvar 变量 = 𐐀value"
 		}

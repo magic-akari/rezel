@@ -1,6 +1,6 @@
 # rezel-lang-go
 
-Go 1.26 parser, typed syntax, and owned AST for Rezel.
+Go 1.27 parser, typed syntax, and owned AST for Rezel.
 
 The grammar is derived from a pinned Lezer grammar and updated to the package's
 Go language contract. Strict acceptance and the owned AST are compared with

@@ -14,8 +14,8 @@ use std::{
 use rezel_lang_go::ast::{AstNodeId, GoAst, GoAstValue};
 use serde::Deserialize;
 
-const GO_VERSION: &str = "go1.26.3";
-const GO_SOURCE_COUNT: usize = 6_494;
+const GO_VERSION: &str = "go1.27.5";
+const GO_SOURCE_COUNT: usize = 6_837;
 const GO_FINGERPRINT_SCHEMA: &str = "rezel.go-stdlib-ast-fingerprints.v1";
 const FNV_PRIME: u64 = 0x0000_0100_0000_01b3;
 const WORKER_STACK_SIZE: usize = 64 * 1024 * 1024;

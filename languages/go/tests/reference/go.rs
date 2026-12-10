@@ -109,7 +109,7 @@ fn rejected_sources_match_go_parser_acceptance() {
 fn reference_data() -> Snapshot {
     let snapshot = serde_json::from_str::<Snapshot>(SNAPSHOT).expect("valid Go reference snapshot");
     assert_eq!(snapshot.schema, SNAPSHOT_SCHEMA);
-    assert_eq!(snapshot.go_version, "go1.26.3");
+    assert_eq!(snapshot.go_version, "go1.27.5");
     assert_eq!(snapshot.coordinates, "raw-utf8-bytes");
     assert_eq!(
         snapshot.parse_mode,

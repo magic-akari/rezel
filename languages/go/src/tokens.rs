@@ -22,7 +22,7 @@ const MINUS: u32 = 45;
 
 static BOOLEAN_CONTEXTS: LazyLock<[ContextValue; 2]> =
     LazyLock::new(|| [ContextValue::new(false), ContextValue::new(true)]);
-const SEMICOLON_PREDECESSOR_TERMS: [u16; 14] = [
+const SEMICOLON_PREDECESSOR_TERMS: [u16; 15] = [
     terms::IncDecOp,
     terms::identifier,
     terms::Rune,
@@ -36,6 +36,7 @@ const SEMICOLON_PREDECESSOR_TERMS: [u16; 14] = [
     terms::fallthrough,
     terms::closeParen,
     terms::closeBracket,
+    terms::typeCloseBracket,
     terms::closeBrace,
 ];
 const SEMICOLON_PREDECESSOR_TABLE_LEN: usize = term_table_len(&SEMICOLON_PREDECESSOR_TERMS);
@@ -83,6 +84,16 @@ pub(crate) static SEMICOLON: ExternalTokenizer = ExternalTokenizer::new(
 )
 .with_start(SEMICOLON_START);
 
+pub(crate) static TYPE_CLOSE_BRACKET: ExternalTokenizer = ExternalTokenizer::new(
+    scan_type_close_bracket,
+    TokenizerFlags {
+        contextual: false,
+        fallback: false,
+        extend: true,
+    },
+)
+.with_start(ExternalTokenizerStart::NONE.with_ascii(b']'));
+
 const INDEX_TYPE_START: ExternalTokenizerStart = ExternalTokenizerStart::NONE
     .with_ascii(b'[')
     .with_ascii(b'<')
@@ -108,19 +119,30 @@ pub(crate) static TRACK_TOKENS: ContextTracker =
 
 fn scan_semicolon(input: &mut InputStream, stack: &Stack) -> Result<(), ParseError> {
     let context = stack.context_same_identity(&BOOLEAN_CONTEXTS[1]);
-    let next = input.next().map(CodePoint::as_u32);
-    let should_look_ahead = matches!(next, Some(SPACE | TAB | SLASH));
-    let should_insert = if should_look_ahead {
-        scan_semicolon_lookahead(input, context)
-    } else {
-        let line_end = matches!(next, None | Some(NEWLINE | CARRIAGE_RETURN));
-        let closing_delimiter = matches!(next, Some(CLOSE_PAREN | CLOSE_BRACE));
-        context && line_end || closing_delimiter
-    };
-    if should_insert {
+    if inserts_semicolon(input, context) {
         input.accept_token(terms::insertedSemi)?;
     }
     Ok(())
+}
+
+fn scan_type_close_bracket(input: &mut InputStream, _: &Stack) -> Result<(), ParseError> {
+    // An element type or a declaration signature must follow before an
+    // inserted semicolon. The regular bracket still closes a complete type.
+    let _ = input.advance(1);
+    if !inserts_semicolon(input, true) {
+        input.accept_token(terms::typeCloseBracket)?;
+    }
+    Ok(())
+}
+
+fn inserts_semicolon(input: &InputStream, context: bool) -> bool {
+    let next = input.next().map(CodePoint::as_u32);
+    if matches!(next, Some(SPACE | TAB | SLASH)) {
+        return scan_semicolon_lookahead(input, context);
+    }
+    let line_end = matches!(next, None | Some(NEWLINE | CARRIAGE_RETURN));
+    let closing_delimiter = matches!(next, Some(CLOSE_PAREN | CLOSE_BRACE));
+    context && line_end || closing_delimiter
 }
 
 fn scan_index_type(input: &mut InputStream, stack: &Stack) -> Result<(), ParseError> {

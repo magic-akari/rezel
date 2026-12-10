@@ -174,10 +174,8 @@ impl GoSignature<'_> {
     pub(crate) fn type_parameters(&self) -> Option<GoTypeParams> {
         match self {
             Self::FunctionDeclaration(node) => node.type_parameters(),
-            Self::MethodDeclaration(_)
-            | Self::FunctionType(_)
-            | Self::FunctionLiteral(_)
-            | Self::MethodElement(_) => None,
+            Self::MethodDeclaration(node) => node.type_parameters(),
+            Self::FunctionType(_) | Self::FunctionLiteral(_) | Self::MethodElement(_) => None,
         }
     }
 

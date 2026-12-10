@@ -3,8 +3,8 @@
 ## @lezer/go
 
 The parser grammar, upstream fixtures, external token behavior, and highlight
-selectors are derived from `@lezer/go` 1.0.1 at commit
-`a419e05c2a992ffbb53411904ee02dde3e728b37`.
+selectors are derived from `@lezer/go` 1.0.2 at commit
+`9ad6001e3d3d66a1abfa5f3842718e5e47eb810e`.
 
 Source: <https://code.haverbeke.berlin/lezer/go>
 

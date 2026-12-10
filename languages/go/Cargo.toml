@@ -17,7 +17,7 @@ keywords = ["go", "parser", "syntax-tree", "cst"]
 license.workspace = true
 repository.workspace = true
 rust-version.workspace = true
-description = "Go 1.26 parser, typed syntax, and owned AST for Rezel"
+description = "Go 1.27 parser, typed syntax, and owned AST for Rezel"
 
 [features]
 default = []

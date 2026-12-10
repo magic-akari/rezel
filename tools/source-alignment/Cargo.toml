@@ -9,6 +9,7 @@ description = "Source-alignment traceability verifier for Rezel"
 
 [dependencies]
 quote.workspace = true
+rezel-generator.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 syn = { workspace = true, features = ["full"] }

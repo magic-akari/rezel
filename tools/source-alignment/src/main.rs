@@ -14,6 +14,7 @@ use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicU64, Ordering};
 
 use quote::ToTokens;
+use rezel_generator::parse_grammar;
 use serde::{Deserialize, Serialize};
 use syn::{ForeignItem, ImplItem, Item, TraitItem, Type};
 
@@ -1273,13 +1274,17 @@ fn generate_snapshot_candidates(
             .into());
         }
         let source = git_stdout(checkout, &["cat-file", "blob", &blob_oid])?;
-        std::str::from_utf8(&source).map_err(|error| {
+        let text = std::str::from_utf8(&source).map_err(|error| {
             format!(
                 "{} at {} is not UTF-8: {error}",
                 specification.source, upstream.commit
             )
         })?;
-        let symbols = enumerate_typescript(repository, &specification.source, &source)?;
+        let symbols = if specification.source.ends_with(".grammar") {
+            enumerate_grammar(&specification.source, text)?
+        } else {
+            enumerate_typescript(repository, &specification.source, &source)?
+        };
         let snapshot = UpstreamSnapshot {
             schema_version: SCHEMA_VERSION,
             repository: upstream.repository.clone(),
@@ -1315,6 +1320,27 @@ fn git_stdout(checkout: &Path, arguments: &[&str]) -> Result<Vec<u8>> {
         .into());
     }
     Ok(output.stdout)
+}
+
+fn enumerate_grammar(source: &str, text: &str) -> Result<Vec<String>> {
+    let grammar = parse_grammar(text, Some(source))?;
+    let scoped_rules = grammar
+        .scoped_skip
+        .iter()
+        .flat_map(|scope| scope.top_rules.iter().chain(&scope.rules));
+    let mut symbols: BTreeSet<_> = grammar
+        .top_rules
+        .iter()
+        .chain(&grammar.rules)
+        .chain(scoped_rules)
+        .chain(grammar.tokens.iter().flat_map(|tokens| &tokens.rules))
+        .chain(grammar.local_tokens.iter().flat_map(|tokens| &tokens.rules))
+        .map(|rule| rule.id.name.clone())
+        .collect();
+    if grammar.precedences.is_some() {
+        symbols.insert("@precedence".into());
+    }
+    Ok(symbols.into_iter().collect())
 }
 
 fn enumerate_typescript(repository: &Path, source: &str, text: &[u8]) -> Result<Vec<String>> {

@@ -29,7 +29,7 @@ macro_rules! go_enum {
 }
 
 go_enum! {
-    /// Public Go 1.26 `go/ast` concrete node represented by an AST node.
+    /// Public Go 1.27 `go/ast` concrete node represented by an AST node.
     pub enum GoAstKind {
         ArrayType => "ArrayType",
         AssignStmt => "AssignStmt",
@@ -87,7 +87,7 @@ go_enum! {
 }
 
 go_enum! {
-    /// Ordered public field on a Go 1.26 `go/ast` concrete struct.
+    /// Ordered public field on a Go 1.27 `go/ast` concrete struct.
     pub enum GoAstField {
         Args => "Args",
         Arrow => "Arrow",

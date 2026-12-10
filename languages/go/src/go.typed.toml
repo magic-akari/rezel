@@ -366,6 +366,12 @@ cardinality = "one"
 selector = { node = "FieldName" }
 
 [[node.field]]
+name = "type_parameters"
+type = "GoTypeParams"
+cardinality = "optional"
+selector = { node = "TypeParams" }
+
+[[node.field]]
 name = "parameters"
 type = "GoParameters"
 cardinality = "one"

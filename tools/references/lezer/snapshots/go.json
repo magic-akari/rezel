@@ -18,7 +18,7 @@
 		"artifacts": {
 			"grammar": {
 				"path": "languages/go/src/go.grammar",
-				"sha256": "09f5b65103c33f9e7b504981560e296277ef83d1aa03861a5c812e48109c2057"
+				"sha256": "a847bcb0071811e877727f3e398ff460b3445703364a775b1d0e850d79541da0"
 			}
 		}
 	},
@@ -5252,6 +5252,411 @@
 												]
 											}
 										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "generic-method",
+			"tree": {
+				"name": "SourceFile",
+				"from": 0,
+				"to": 136,
+				"children": [
+					{
+						"name": "PackageClause",
+						"from": 0,
+						"to": 15,
+						"children": [
+							{
+								"name": "package",
+								"from": 0,
+								"to": 7
+							},
+							{
+								"name": "DefName",
+								"from": 8,
+								"to": 15
+							}
+						]
+					},
+					{
+						"name": "TypeDecl",
+						"from": 17,
+						"to": 51,
+						"children": [
+							{
+								"name": "type",
+								"from": 17,
+								"to": 21
+							},
+							{
+								"name": "TypeSpec",
+								"from": 22,
+								"to": 51,
+								"children": [
+									{
+										"name": "DefName",
+										"from": 22,
+										"to": 25
+									},
+									{
+										"name": "TypeParams",
+										"from": 25,
+										"to": 32,
+										"children": [
+											{
+												"name": "[",
+												"from": 25,
+												"to": 26
+											},
+											{
+												"name": "TypeParam",
+												"from": 26,
+												"to": 31,
+												"children": [
+													{
+														"name": "TypeName",
+														"from": 26,
+														"to": 27
+													},
+													{
+														"name": "TypeName",
+														"from": 28,
+														"to": 31
+													}
+												]
+											},
+											{
+												"name": "]",
+												"from": 31,
+												"to": 32
+											}
+										]
+									},
+									{
+										"name": "StructType",
+										"from": 33,
+										"to": 51,
+										"children": [
+											{
+												"name": "struct",
+												"from": 33,
+												"to": 39
+											},
+											{
+												"name": "StructBody",
+												"from": 40,
+												"to": 51,
+												"children": [
+													{
+														"name": "{",
+														"from": 40,
+														"to": 41
+													},
+													{
+														"name": "FieldDecl",
+														"from": 42,
+														"to": 49,
+														"children": [
+															{
+																"name": "FieldName",
+																"from": 42,
+																"to": 47
+															},
+															{
+																"name": "TypeName",
+																"from": 48,
+																"to": 49
+															}
+														]
+													},
+													{
+														"name": "}",
+														"from": 50,
+														"to": 51
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"name": "MethodDecl",
+						"from": 52,
+						"to": 135,
+						"children": [
+							{
+								"name": "func",
+								"from": 52,
+								"to": 56
+							},
+							{
+								"name": "Parameters",
+								"from": 57,
+								"to": 69,
+								"children": [
+									{
+										"name": "(",
+										"from": 57,
+										"to": 58
+									},
+									{
+										"name": "Parameter",
+										"from": 58,
+										"to": 68,
+										"children": [
+											{
+												"name": "DefName",
+												"from": 58,
+												"to": 61
+											},
+											{
+												"name": "ParameterizedType",
+												"from": 62,
+												"to": 68,
+												"children": [
+													{
+														"name": "TypeName",
+														"from": 62,
+														"to": 65
+													},
+													{
+														"name": "TypeArgs",
+														"from": 65,
+														"to": 68,
+														"children": [
+															{
+																"name": "[",
+																"from": 65,
+																"to": 66
+															},
+															{
+																"name": "TypeName",
+																"from": 66,
+																"to": 67
+															},
+															{
+																"name": "]",
+																"from": 67,
+																"to": 68
+															}
+														]
+													}
+												]
+											}
+										]
+									},
+									{
+										"name": ")",
+										"from": 68,
+										"to": 69
+									}
+								]
+							},
+							{
+								"name": "FieldName",
+								"from": 70,
+								"to": 73
+							},
+							{
+								"name": "TypeParams",
+								"from": 73,
+								"to": 80,
+								"children": [
+									{
+										"name": "[",
+										"from": 73,
+										"to": 74
+									},
+									{
+										"name": "TypeParam",
+										"from": 74,
+										"to": 79,
+										"children": [
+											{
+												"name": "TypeName",
+												"from": 74,
+												"to": 75
+											},
+											{
+												"name": "TypeName",
+												"from": 76,
+												"to": 79
+											}
+										]
+									},
+									{
+										"name": "]",
+										"from": 79,
+										"to": 80
+									}
+								]
+							},
+							{
+								"name": "Parameters",
+								"from": 80,
+								"to": 101,
+								"children": [
+									{
+										"name": "(",
+										"from": 80,
+										"to": 81
+									},
+									{
+										"name": "Parameter",
+										"from": 81,
+										"to": 100,
+										"children": [
+											{
+												"name": "DefName",
+												"from": 81,
+												"to": 90
+											},
+											{
+												"name": "FunctionType",
+												"from": 91,
+												"to": 100,
+												"children": [
+													{
+														"name": "func",
+														"from": 91,
+														"to": 95
+													},
+													{
+														"name": "Parameters",
+														"from": 95,
+														"to": 98,
+														"children": [
+															{
+																"name": "(",
+																"from": 95,
+																"to": 96
+															},
+															{
+																"name": "Parameter",
+																"from": 96,
+																"to": 97,
+																"children": [
+																	{
+																		"name": "TypeName",
+																		"from": 96,
+																		"to": 97
+																	}
+																]
+															},
+															{
+																"name": ")",
+																"from": 97,
+																"to": 98
+															}
+														]
+													},
+													{
+														"name": "TypeName",
+														"from": 99,
+														"to": 100
+													}
+												]
+											}
+										]
+									},
+									{
+										"name": ")",
+										"from": 100,
+										"to": 101
+									}
+								]
+							},
+							{
+								"name": "TypeName",
+								"from": 102,
+								"to": 103
+							},
+							{
+								"name": "Block",
+								"from": 104,
+								"to": 135,
+								"children": [
+									{
+										"name": "{",
+										"from": 104,
+										"to": 105
+									},
+									{
+										"name": "ReturnStatement",
+										"from": 106,
+										"to": 133,
+										"children": [
+											{
+												"name": "return",
+												"from": 106,
+												"to": 112
+											},
+											{
+												"name": "CallExpr",
+												"from": 113,
+												"to": 133,
+												"children": [
+													{
+														"name": "VariableName",
+														"from": 113,
+														"to": 122
+													},
+													{
+														"name": "Arguments",
+														"from": 122,
+														"to": 133,
+														"children": [
+															{
+																"name": "(",
+																"from": 122,
+																"to": 123
+															},
+															{
+																"name": "SelectorExpr",
+																"from": 123,
+																"to": 132,
+																"children": [
+																	{
+																		"name": "VariableName",
+																		"from": 123,
+																		"to": 126
+																	},
+																	{
+																		"name": ".",
+																		"from": 126,
+																		"to": 127
+																	},
+																	{
+																		"name": "FieldName",
+																		"from": 127,
+																		"to": 132
+																	}
+																]
+															},
+															{
+																"name": ")",
+																"from": 132,
+																"to": 133
+															}
+														]
+													}
+												]
+											}
+										]
+									},
+									{
+										"name": "}",
+										"from": 134,
+										"to": 135
 									}
 								]
 							}

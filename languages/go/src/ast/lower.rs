@@ -27,7 +27,7 @@ use crate::typed::{
 };
 
 impl GoAst {
-    /// Lower one strict Go CST to the public Go 1.26 `go/ast` model.
+    /// Lower one strict Go CST to the public Go 1.27 `go/ast` model.
     ///
     /// # Errors
     ///

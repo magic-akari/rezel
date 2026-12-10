@@ -424,6 +424,7 @@ name = "rezel-source-alignment"
 version = "0.0.0"
 dependencies = [
  "quote",
+ "rezel-generator",
  "serde",
  "serde_json",
  "syn",

@@ -1,6 +1,6 @@
 {
 	"schema": "rezel.go-parser-reference-snapshot.v1",
-	"goVersion": "go1.26.3",
+	"goVersion": "go1.27.5",
 	"coordinates": "raw-utf8-bytes",
 	"parseMode": [
 		"AllErrors",
@@ -76,6 +76,2333 @@
 		"ValueSpec"
 	],
 	"accepted": [
+		{
+			"id": "Go127",
+			"sourceName": "Go127.go",
+			"source": "package go127\n\nimport \"time\"\n\ntype Box[T any] struct {\n\tValue T\n}\n\nfunc (box Box[T]) Map[U any](transform func(T) U) U {\n\treturn transform(box.Value)\n}\n\ntype Point struct {\n\tX, Y int\n}\n\ntype Shape struct {\n\tOrigin Point\n}\n\nvar origin = Shape{Origin.X: 1, Origin.Y: 2}\n\ntype Other[T any] struct{}\n\ntype Embeddings struct {\n\tBox[time.Duration]\n\tOther[time.Time]\n\tLength [2]int\n}\n",
+			"ast": {
+				"kind": "File",
+				"start": 0,
+				"end": 376,
+				"fields": [
+					{
+						"field": "Doc",
+						"value": null
+					},
+					{
+						"field": "Package",
+						"value": 0
+					},
+					{
+						"field": "Name",
+						"value": {
+							"kind": "Ident",
+							"start": 8,
+							"end": 13,
+							"fields": [
+								{
+									"field": "NamePos",
+									"value": 8
+								},
+								{
+									"field": "Name",
+									"value": "go127"
+								}
+							]
+						}
+					},
+					{
+						"field": "Decls",
+						"value": [
+							{
+								"kind": "GenDecl",
+								"start": 15,
+								"end": 28,
+								"fields": [
+									{
+										"field": "Doc",
+										"value": null
+									},
+									{
+										"field": "TokPos",
+										"value": 15
+									},
+									{
+										"field": "Tok",
+										"value": "import"
+									},
+									{
+										"field": "Lparen",
+										"value": null
+									},
+									{
+										"field": "Specs",
+										"value": [
+											{
+												"kind": "ImportSpec",
+												"start": 22,
+												"end": 28,
+												"fields": [
+													{
+														"field": "Doc",
+														"value": null
+													},
+													{
+														"field": "Name",
+														"value": null
+													},
+													{
+														"field": "Path",
+														"value": {
+															"kind": "BasicLit",
+															"start": 22,
+															"end": 28,
+															"fields": [
+																{
+																	"field": "ValuePos",
+																	"value": 22
+																},
+																{
+																	"field": "ValueEnd",
+																	"value": 28
+																},
+																{
+																	"field": "Kind",
+																	"value": "STRING"
+																},
+																{
+																	"field": "Value",
+																	"value": "\"time\""
+																}
+															]
+														}
+													},
+													{
+														"field": "Comment",
+														"value": null
+													},
+													{
+														"field": "EndPos",
+														"value": null
+													}
+												]
+											}
+										]
+									},
+									{
+										"field": "Rparen",
+										"value": null
+									}
+								]
+							},
+							{
+								"kind": "GenDecl",
+								"start": 30,
+								"end": 65,
+								"fields": [
+									{
+										"field": "Doc",
+										"value": null
+									},
+									{
+										"field": "TokPos",
+										"value": 30
+									},
+									{
+										"field": "Tok",
+										"value": "type"
+									},
+									{
+										"field": "Lparen",
+										"value": null
+									},
+									{
+										"field": "Specs",
+										"value": [
+											{
+												"kind": "TypeSpec",
+												"start": 35,
+												"end": 65,
+												"fields": [
+													{
+														"field": "Doc",
+														"value": null
+													},
+													{
+														"field": "Name",
+														"value": {
+															"kind": "Ident",
+															"start": 35,
+															"end": 38,
+															"fields": [
+																{
+																	"field": "NamePos",
+																	"value": 35
+																},
+																{
+																	"field": "Name",
+																	"value": "Box"
+																}
+															]
+														}
+													},
+													{
+														"field": "TypeParams",
+														"value": {
+															"kind": "FieldList",
+															"start": 38,
+															"end": 45,
+															"fields": [
+																{
+																	"field": "Opening",
+																	"value": 38
+																},
+																{
+																	"field": "List",
+																	"value": [
+																		{
+																			"kind": "Field",
+																			"start": 39,
+																			"end": 44,
+																			"fields": [
+																				{
+																					"field": "Doc",
+																					"value": null
+																				},
+																				{
+																					"field": "Names",
+																					"value": [
+																						{
+																							"kind": "Ident",
+																							"start": 39,
+																							"end": 40,
+																							"fields": [
+																								{
+																									"field": "NamePos",
+																									"value": 39
+																								},
+																								{
+																									"field": "Name",
+																									"value": "T"
+																								}
+																							]
+																						}
+																					]
+																				},
+																				{
+																					"field": "Type",
+																					"value": {
+																						"kind": "Ident",
+																						"start": 41,
+																						"end": 44,
+																						"fields": [
+																							{
+																								"field": "NamePos",
+																								"value": 41
+																							},
+																							{
+																								"field": "Name",
+																								"value": "any"
+																							}
+																						]
+																					}
+																				},
+																				{
+																					"field": "Tag",
+																					"value": null
+																				},
+																				{
+																					"field": "Comment",
+																					"value": null
+																				}
+																			]
+																		}
+																	]
+																},
+																{
+																	"field": "Closing",
+																	"value": 44
+																}
+															]
+														}
+													},
+													{
+														"field": "Assign",
+														"value": null
+													},
+													{
+														"field": "Type",
+														"value": {
+															"kind": "StructType",
+															"start": 46,
+															"end": 65,
+															"fields": [
+																{
+																	"field": "Struct",
+																	"value": 46
+																},
+																{
+																	"field": "Fields",
+																	"value": {
+																		"kind": "FieldList",
+																		"start": 53,
+																		"end": 65,
+																		"fields": [
+																			{
+																				"field": "Opening",
+																				"value": 53
+																			},
+																			{
+																				"field": "List",
+																				"value": [
+																					{
+																						"kind": "Field",
+																						"start": 56,
+																						"end": 63,
+																						"fields": [
+																							{
+																								"field": "Doc",
+																								"value": null
+																							},
+																							{
+																								"field": "Names",
+																								"value": [
+																									{
+																										"kind": "Ident",
+																										"start": 56,
+																										"end": 61,
+																										"fields": [
+																											{
+																												"field": "NamePos",
+																												"value": 56
+																											},
+																											{
+																												"field": "Name",
+																												"value": "Value"
+																											}
+																										]
+																									}
+																								]
+																							},
+																							{
+																								"field": "Type",
+																								"value": {
+																									"kind": "Ident",
+																									"start": 62,
+																									"end": 63,
+																									"fields": [
+																										{
+																											"field": "NamePos",
+																											"value": 62
+																										},
+																										{
+																											"field": "Name",
+																											"value": "T"
+																										}
+																									]
+																								}
+																							},
+																							{
+																								"field": "Tag",
+																								"value": null
+																							},
+																							{
+																								"field": "Comment",
+																								"value": null
+																							}
+																						]
+																					}
+																				]
+																			},
+																			{
+																				"field": "Closing",
+																				"value": 64
+																			}
+																		]
+																	}
+																},
+																{
+																	"field": "Incomplete",
+																	"value": false
+																}
+															]
+														}
+													},
+													{
+														"field": "Comment",
+														"value": null
+													}
+												]
+											}
+										]
+									},
+									{
+										"field": "Rparen",
+										"value": null
+									}
+								]
+							},
+							{
+								"kind": "FuncDecl",
+								"start": 67,
+								"end": 151,
+								"fields": [
+									{
+										"field": "Doc",
+										"value": null
+									},
+									{
+										"field": "Recv",
+										"value": {
+											"kind": "FieldList",
+											"start": 72,
+											"end": 84,
+											"fields": [
+												{
+													"field": "Opening",
+													"value": 72
+												},
+												{
+													"field": "List",
+													"value": [
+														{
+															"kind": "Field",
+															"start": 73,
+															"end": 83,
+															"fields": [
+																{
+																	"field": "Doc",
+																	"value": null
+																},
+																{
+																	"field": "Names",
+																	"value": [
+																		{
+																			"kind": "Ident",
+																			"start": 73,
+																			"end": 76,
+																			"fields": [
+																				{
+																					"field": "NamePos",
+																					"value": 73
+																				},
+																				{
+																					"field": "Name",
+																					"value": "box"
+																				}
+																			]
+																		}
+																	]
+																},
+																{
+																	"field": "Type",
+																	"value": {
+																		"kind": "IndexExpr",
+																		"start": 77,
+																		"end": 83,
+																		"fields": [
+																			{
+																				"field": "X",
+																				"value": {
+																					"kind": "Ident",
+																					"start": 77,
+																					"end": 80,
+																					"fields": [
+																						{
+																							"field": "NamePos",
+																							"value": 77
+																						},
+																						{
+																							"field": "Name",
+																							"value": "Box"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"field": "Lbrack",
+																				"value": 80
+																			},
+																			{
+																				"field": "Index",
+																				"value": {
+																					"kind": "Ident",
+																					"start": 81,
+																					"end": 82,
+																					"fields": [
+																						{
+																							"field": "NamePos",
+																							"value": 81
+																						},
+																						{
+																							"field": "Name",
+																							"value": "T"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"field": "Rbrack",
+																				"value": 82
+																			}
+																		]
+																	}
+																},
+																{
+																	"field": "Tag",
+																	"value": null
+																},
+																{
+																	"field": "Comment",
+																	"value": null
+																}
+															]
+														}
+													]
+												},
+												{
+													"field": "Closing",
+													"value": 83
+												}
+											]
+										}
+									},
+									{
+										"field": "Name",
+										"value": {
+											"kind": "Ident",
+											"start": 85,
+											"end": 88,
+											"fields": [
+												{
+													"field": "NamePos",
+													"value": 85
+												},
+												{
+													"field": "Name",
+													"value": "Map"
+												}
+											]
+										}
+									},
+									{
+										"field": "Type",
+										"value": {
+											"kind": "FuncType",
+											"start": 67,
+											"end": 118,
+											"fields": [
+												{
+													"field": "Func",
+													"value": 67
+												},
+												{
+													"field": "TypeParams",
+													"value": {
+														"kind": "FieldList",
+														"start": 88,
+														"end": 95,
+														"fields": [
+															{
+																"field": "Opening",
+																"value": 88
+															},
+															{
+																"field": "List",
+																"value": [
+																	{
+																		"kind": "Field",
+																		"start": 89,
+																		"end": 94,
+																		"fields": [
+																			{
+																				"field": "Doc",
+																				"value": null
+																			},
+																			{
+																				"field": "Names",
+																				"value": [
+																					{
+																						"kind": "Ident",
+																						"start": 89,
+																						"end": 90,
+																						"fields": [
+																							{
+																								"field": "NamePos",
+																								"value": 89
+																							},
+																							{
+																								"field": "Name",
+																								"value": "U"
+																							}
+																						]
+																					}
+																				]
+																			},
+																			{
+																				"field": "Type",
+																				"value": {
+																					"kind": "Ident",
+																					"start": 91,
+																					"end": 94,
+																					"fields": [
+																						{
+																							"field": "NamePos",
+																							"value": 91
+																						},
+																						{
+																							"field": "Name",
+																							"value": "any"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"field": "Tag",
+																				"value": null
+																			},
+																			{
+																				"field": "Comment",
+																				"value": null
+																			}
+																		]
+																	}
+																]
+															},
+															{
+																"field": "Closing",
+																"value": 94
+															}
+														]
+													}
+												},
+												{
+													"field": "Params",
+													"value": {
+														"kind": "FieldList",
+														"start": 95,
+														"end": 116,
+														"fields": [
+															{
+																"field": "Opening",
+																"value": 95
+															},
+															{
+																"field": "List",
+																"value": [
+																	{
+																		"kind": "Field",
+																		"start": 96,
+																		"end": 115,
+																		"fields": [
+																			{
+																				"field": "Doc",
+																				"value": null
+																			},
+																			{
+																				"field": "Names",
+																				"value": [
+																					{
+																						"kind": "Ident",
+																						"start": 96,
+																						"end": 105,
+																						"fields": [
+																							{
+																								"field": "NamePos",
+																								"value": 96
+																							},
+																							{
+																								"field": "Name",
+																								"value": "transform"
+																							}
+																						]
+																					}
+																				]
+																			},
+																			{
+																				"field": "Type",
+																				"value": {
+																					"kind": "FuncType",
+																					"start": 106,
+																					"end": 115,
+																					"fields": [
+																						{
+																							"field": "Func",
+																							"value": 106
+																						},
+																						{
+																							"field": "TypeParams",
+																							"value": null
+																						},
+																						{
+																							"field": "Params",
+																							"value": {
+																								"kind": "FieldList",
+																								"start": 110,
+																								"end": 113,
+																								"fields": [
+																									{
+																										"field": "Opening",
+																										"value": 110
+																									},
+																									{
+																										"field": "List",
+																										"value": [
+																											{
+																												"kind": "Field",
+																												"start": 111,
+																												"end": 112,
+																												"fields": [
+																													{
+																														"field": "Doc",
+																														"value": null
+																													},
+																													{
+																														"field": "Names",
+																														"value": []
+																													},
+																													{
+																														"field": "Type",
+																														"value": {
+																															"kind": "Ident",
+																															"start": 111,
+																															"end": 112,
+																															"fields": [
+																																{
+																																	"field": "NamePos",
+																																	"value": 111
+																																},
+																																{
+																																	"field": "Name",
+																																	"value": "T"
+																																}
+																															]
+																														}
+																													},
+																													{
+																														"field": "Tag",
+																														"value": null
+																													},
+																													{
+																														"field": "Comment",
+																														"value": null
+																													}
+																												]
+																											}
+																										]
+																									},
+																									{
+																										"field": "Closing",
+																										"value": 112
+																									}
+																								]
+																							}
+																						},
+																						{
+																							"field": "Results",
+																							"value": {
+																								"kind": "FieldList",
+																								"start": 114,
+																								"end": 115,
+																								"fields": [
+																									{
+																										"field": "Opening",
+																										"value": null
+																									},
+																									{
+																										"field": "List",
+																										"value": [
+																											{
+																												"kind": "Field",
+																												"start": 114,
+																												"end": 115,
+																												"fields": [
+																													{
+																														"field": "Doc",
+																														"value": null
+																													},
+																													{
+																														"field": "Names",
+																														"value": []
+																													},
+																													{
+																														"field": "Type",
+																														"value": {
+																															"kind": "Ident",
+																															"start": 114,
+																															"end": 115,
+																															"fields": [
+																																{
+																																	"field": "NamePos",
+																																	"value": 114
+																																},
+																																{
+																																	"field": "Name",
+																																	"value": "U"
+																																}
+																															]
+																														}
+																													},
+																													{
+																														"field": "Tag",
+																														"value": null
+																													},
+																													{
+																														"field": "Comment",
+																														"value": null
+																													}
+																												]
+																											}
+																										]
+																									},
+																									{
+																										"field": "Closing",
+																										"value": null
+																									}
+																								]
+																							}
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"field": "Tag",
+																				"value": null
+																			},
+																			{
+																				"field": "Comment",
+																				"value": null
+																			}
+																		]
+																	}
+																]
+															},
+															{
+																"field": "Closing",
+																"value": 115
+															}
+														]
+													}
+												},
+												{
+													"field": "Results",
+													"value": {
+														"kind": "FieldList",
+														"start": 117,
+														"end": 118,
+														"fields": [
+															{
+																"field": "Opening",
+																"value": null
+															},
+															{
+																"field": "List",
+																"value": [
+																	{
+																		"kind": "Field",
+																		"start": 117,
+																		"end": 118,
+																		"fields": [
+																			{
+																				"field": "Doc",
+																				"value": null
+																			},
+																			{
+																				"field": "Names",
+																				"value": []
+																			},
+																			{
+																				"field": "Type",
+																				"value": {
+																					"kind": "Ident",
+																					"start": 117,
+																					"end": 118,
+																					"fields": [
+																						{
+																							"field": "NamePos",
+																							"value": 117
+																						},
+																						{
+																							"field": "Name",
+																							"value": "U"
+																						}
+																					]
+																				}
+																			},
+																			{
+																				"field": "Tag",
+																				"value": null
+																			},
+																			{
+																				"field": "Comment",
+																				"value": null
+																			}
+																		]
+																	}
+																]
+															},
+															{
+																"field": "Closing",
+																"value": null
+															}
+														]
+													}
+												}
+											]
+										}
+									},
+									{
+										"field": "Body",
+										"value": {
+											"kind": "BlockStmt",
+											"start": 119,
+											"end": 151,
+											"fields": [
+												{
+													"field": "Lbrace",
+													"value": 119
+												},
+												{
+													"field": "List",
+													"value": [
+														{
+															"kind": "ReturnStmt",
+															"start": 122,
+															"end": 149,
+															"fields": [
+																{
+																	"field": "Return",
+																	"value": 122
+																},
+																{
+																	"field": "Results",
+																	"value": [
+																		{
+																			"kind": "CallExpr",
+																			"start": 129,
+																			"end": 149,
+																			"fields": [
+																				{
+																					"field": "Fun",
+																					"value": {
+																						"kind": "Ident",
+																						"start": 129,
+																						"end": 138,
+																						"fields": [
+																							{
+																								"field": "NamePos",
+																								"value": 129
+																							},
+																							{
+																								"field": "Name",
+																								"value": "transform"
+																							}
+																						]
+																					}
+																				},
+																				{
+																					"field": "Lparen",
+																					"value": 138
+																				},
+																				{
+																					"field": "Args",
+																					"value": [
+																						{
+																							"kind": "SelectorExpr",
+																							"start": 139,
+																							"end": 148,
+																							"fields": [
+																								{
+																									"field": "X",
+																									"value": {
+																										"kind": "Ident",
+																										"start": 139,
+																										"end": 142,
+																										"fields": [
+																											{
+																												"field": "NamePos",
+																												"value": 139
+																											},
+																											{
+																												"field": "Name",
+																												"value": "box"
+																											}
+																										]
+																									}
+																								},
+																								{
+																									"field": "Sel",
+																									"value": {
+																										"kind": "Ident",
+																										"start": 143,
+																										"end": 148,
+																										"fields": [
+																											{
+																												"field": "NamePos",
+																												"value": 143
+																											},
+																											{
+																												"field": "Name",
+																												"value": "Value"
+																											}
+																										]
+																									}
+																								}
+																							]
+																						}
+																					]
+																				},
+																				{
+																					"field": "Ellipsis",
+																					"value": null
+																				},
+																				{
+																					"field": "Rparen",
+																					"value": 148
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														}
+													]
+												},
+												{
+													"field": "Rbrace",
+													"value": 150
+												}
+											]
+										}
+									}
+								]
+							},
+							{
+								"kind": "GenDecl",
+								"start": 153,
+								"end": 184,
+								"fields": [
+									{
+										"field": "Doc",
+										"value": null
+									},
+									{
+										"field": "TokPos",
+										"value": 153
+									},
+									{
+										"field": "Tok",
+										"value": "type"
+									},
+									{
+										"field": "Lparen",
+										"value": null
+									},
+									{
+										"field": "Specs",
+										"value": [
+											{
+												"kind": "TypeSpec",
+												"start": 158,
+												"end": 184,
+												"fields": [
+													{
+														"field": "Doc",
+														"value": null
+													},
+													{
+														"field": "Name",
+														"value": {
+															"kind": "Ident",
+															"start": 158,
+															"end": 163,
+															"fields": [
+																{
+																	"field": "NamePos",
+																	"value": 158
+																},
+																{
+																	"field": "Name",
+																	"value": "Point"
+																}
+															]
+														}
+													},
+													{
+														"field": "TypeParams",
+														"value": null
+													},
+													{
+														"field": "Assign",
+														"value": null
+													},
+													{
+														"field": "Type",
+														"value": {
+															"kind": "StructType",
+															"start": 164,
+															"end": 184,
+															"fields": [
+																{
+																	"field": "Struct",
+																	"value": 164
+																},
+																{
+																	"field": "Fields",
+																	"value": {
+																		"kind": "FieldList",
+																		"start": 171,
+																		"end": 184,
+																		"fields": [
+																			{
+																				"field": "Opening",
+																				"value": 171
+																			},
+																			{
+																				"field": "List",
+																				"value": [
+																					{
+																						"kind": "Field",
+																						"start": 174,
+																						"end": 182,
+																						"fields": [
+																							{
+																								"field": "Doc",
+																								"value": null
+																							},
+																							{
+																								"field": "Names",
+																								"value": [
+																									{
+																										"kind": "Ident",
+																										"start": 174,
+																										"end": 175,
+																										"fields": [
+																											{
+																												"field": "NamePos",
+																												"value": 174
+																											},
+																											{
+																												"field": "Name",
+																												"value": "X"
+																											}
+																										]
+																									},
+																									{
+																										"kind": "Ident",
+																										"start": 177,
+																										"end": 178,
+																										"fields": [
+																											{
+																												"field": "NamePos",
+																												"value": 177
+																											},
+																											{
+																												"field": "Name",
+																												"value": "Y"
+																											}
+																										]
+																									}
+																								]
+																							},
+																							{
+																								"field": "Type",
+																								"value": {
+																									"kind": "Ident",
+																									"start": 179,
+																									"end": 182,
+																									"fields": [
+																										{
+																											"field": "NamePos",
+																											"value": 179
+																										},
+																										{
+																											"field": "Name",
+																											"value": "int"
+																										}
+																									]
+																								}
+																							},
+																							{
+																								"field": "Tag",
+																								"value": null
+																							},
+																							{
+																								"field": "Comment",
+																								"value": null
+																							}
+																						]
+																					}
+																				]
+																			},
+																			{
+																				"field": "Closing",
+																				"value": 183
+																			}
+																		]
+																	}
+																},
+																{
+																	"field": "Incomplete",
+																	"value": false
+																}
+															]
+														}
+													},
+													{
+														"field": "Comment",
+														"value": null
+													}
+												]
+											}
+										]
+									},
+									{
+										"field": "Rparen",
+										"value": null
+									}
+								]
+							},
+							{
+								"kind": "GenDecl",
+								"start": 186,
+								"end": 221,
+								"fields": [
+									{
+										"field": "Doc",
+										"value": null
+									},
+									{
+										"field": "TokPos",
+										"value": 186
+									},
+									{
+										"field": "Tok",
+										"value": "type"
+									},
+									{
+										"field": "Lparen",
+										"value": null
+									},
+									{
+										"field": "Specs",
+										"value": [
+											{
+												"kind": "TypeSpec",
+												"start": 191,
+												"end": 221,
+												"fields": [
+													{
+														"field": "Doc",
+														"value": null
+													},
+													{
+														"field": "Name",
+														"value": {
+															"kind": "Ident",
+															"start": 191,
+															"end": 196,
+															"fields": [
+																{
+																	"field": "NamePos",
+																	"value": 191
+																},
+																{
+																	"field": "Name",
+																	"value": "Shape"
+																}
+															]
+														}
+													},
+													{
+														"field": "TypeParams",
+														"value": null
+													},
+													{
+														"field": "Assign",
+														"value": null
+													},
+													{
+														"field": "Type",
+														"value": {
+															"kind": "StructType",
+															"start": 197,
+															"end": 221,
+															"fields": [
+																{
+																	"field": "Struct",
+																	"value": 197
+																},
+																{
+																	"field": "Fields",
+																	"value": {
+																		"kind": "FieldList",
+																		"start": 204,
+																		"end": 221,
+																		"fields": [
+																			{
+																				"field": "Opening",
+																				"value": 204
+																			},
+																			{
+																				"field": "List",
+																				"value": [
+																					{
+																						"kind": "Field",
+																						"start": 207,
+																						"end": 219,
+																						"fields": [
+																							{
+																								"field": "Doc",
+																								"value": null
+																							},
+																							{
+																								"field": "Names",
+																								"value": [
+																									{
+																										"kind": "Ident",
+																										"start": 207,
+																										"end": 213,
+																										"fields": [
+																											{
+																												"field": "NamePos",
+																												"value": 207
+																											},
+																											{
+																												"field": "Name",
+																												"value": "Origin"
+																											}
+																										]
+																									}
+																								]
+																							},
+																							{
+																								"field": "Type",
+																								"value": {
+																									"kind": "Ident",
+																									"start": 214,
+																									"end": 219,
+																									"fields": [
+																										{
+																											"field": "NamePos",
+																											"value": 214
+																										},
+																										{
+																											"field": "Name",
+																											"value": "Point"
+																										}
+																									]
+																								}
+																							},
+																							{
+																								"field": "Tag",
+																								"value": null
+																							},
+																							{
+																								"field": "Comment",
+																								"value": null
+																							}
+																						]
+																					}
+																				]
+																			},
+																			{
+																				"field": "Closing",
+																				"value": 220
+																			}
+																		]
+																	}
+																},
+																{
+																	"field": "Incomplete",
+																	"value": false
+																}
+															]
+														}
+													},
+													{
+														"field": "Comment",
+														"value": null
+													}
+												]
+											}
+										]
+									},
+									{
+										"field": "Rparen",
+										"value": null
+									}
+								]
+							},
+							{
+								"kind": "GenDecl",
+								"start": 223,
+								"end": 267,
+								"fields": [
+									{
+										"field": "Doc",
+										"value": null
+									},
+									{
+										"field": "TokPos",
+										"value": 223
+									},
+									{
+										"field": "Tok",
+										"value": "var"
+									},
+									{
+										"field": "Lparen",
+										"value": null
+									},
+									{
+										"field": "Specs",
+										"value": [
+											{
+												"kind": "ValueSpec",
+												"start": 227,
+												"end": 267,
+												"fields": [
+													{
+														"field": "Doc",
+														"value": null
+													},
+													{
+														"field": "Names",
+														"value": [
+															{
+																"kind": "Ident",
+																"start": 227,
+																"end": 233,
+																"fields": [
+																	{
+																		"field": "NamePos",
+																		"value": 227
+																	},
+																	{
+																		"field": "Name",
+																		"value": "origin"
+																	}
+																]
+															}
+														]
+													},
+													{
+														"field": "Type",
+														"value": null
+													},
+													{
+														"field": "Values",
+														"value": [
+															{
+																"kind": "CompositeLit",
+																"start": 236,
+																"end": 267,
+																"fields": [
+																	{
+																		"field": "Type",
+																		"value": {
+																			"kind": "Ident",
+																			"start": 236,
+																			"end": 241,
+																			"fields": [
+																				{
+																					"field": "NamePos",
+																					"value": 236
+																				},
+																				{
+																					"field": "Name",
+																					"value": "Shape"
+																				}
+																			]
+																		}
+																	},
+																	{
+																		"field": "Lbrace",
+																		"value": 241
+																	},
+																	{
+																		"field": "Elts",
+																		"value": [
+																			{
+																				"kind": "KeyValueExpr",
+																				"start": 242,
+																				"end": 253,
+																				"fields": [
+																					{
+																						"field": "Key",
+																						"value": {
+																							"kind": "SelectorExpr",
+																							"start": 242,
+																							"end": 250,
+																							"fields": [
+																								{
+																									"field": "X",
+																									"value": {
+																										"kind": "Ident",
+																										"start": 242,
+																										"end": 248,
+																										"fields": [
+																											{
+																												"field": "NamePos",
+																												"value": 242
+																											},
+																											{
+																												"field": "Name",
+																												"value": "Origin"
+																											}
+																										]
+																									}
+																								},
+																								{
+																									"field": "Sel",
+																									"value": {
+																										"kind": "Ident",
+																										"start": 249,
+																										"end": 250,
+																										"fields": [
+																											{
+																												"field": "NamePos",
+																												"value": 249
+																											},
+																											{
+																												"field": "Name",
+																												"value": "X"
+																											}
+																										]
+																									}
+																								}
+																							]
+																						}
+																					},
+																					{
+																						"field": "Colon",
+																						"value": 250
+																					},
+																					{
+																						"field": "Value",
+																						"value": {
+																							"kind": "BasicLit",
+																							"start": 252,
+																							"end": 253,
+																							"fields": [
+																								{
+																									"field": "ValuePos",
+																									"value": 252
+																								},
+																								{
+																									"field": "ValueEnd",
+																									"value": 253
+																								},
+																								{
+																									"field": "Kind",
+																									"value": "INT"
+																								},
+																								{
+																									"field": "Value",
+																									"value": "1"
+																								}
+																							]
+																						}
+																					}
+																				]
+																			},
+																			{
+																				"kind": "KeyValueExpr",
+																				"start": 255,
+																				"end": 266,
+																				"fields": [
+																					{
+																						"field": "Key",
+																						"value": {
+																							"kind": "SelectorExpr",
+																							"start": 255,
+																							"end": 263,
+																							"fields": [
+																								{
+																									"field": "X",
+																									"value": {
+																										"kind": "Ident",
+																										"start": 255,
+																										"end": 261,
+																										"fields": [
+																											{
+																												"field": "NamePos",
+																												"value": 255
+																											},
+																											{
+																												"field": "Name",
+																												"value": "Origin"
+																											}
+																										]
+																									}
+																								},
+																								{
+																									"field": "Sel",
+																									"value": {
+																										"kind": "Ident",
+																										"start": 262,
+																										"end": 263,
+																										"fields": [
+																											{
+																												"field": "NamePos",
+																												"value": 262
+																											},
+																											{
+																												"field": "Name",
+																												"value": "Y"
+																											}
+																										]
+																									}
+																								}
+																							]
+																						}
+																					},
+																					{
+																						"field": "Colon",
+																						"value": 263
+																					},
+																					{
+																						"field": "Value",
+																						"value": {
+																							"kind": "BasicLit",
+																							"start": 265,
+																							"end": 266,
+																							"fields": [
+																								{
+																									"field": "ValuePos",
+																									"value": 265
+																								},
+																								{
+																									"field": "ValueEnd",
+																									"value": 266
+																								},
+																								{
+																									"field": "Kind",
+																									"value": "INT"
+																								},
+																								{
+																									"field": "Value",
+																									"value": "2"
+																								}
+																							]
+																						}
+																					}
+																				]
+																			}
+																		]
+																	},
+																	{
+																		"field": "Rbrace",
+																		"value": 266
+																	},
+																	{
+																		"field": "Incomplete",
+																		"value": false
+																	}
+																]
+															}
+														]
+													},
+													{
+														"field": "Comment",
+														"value": null
+													}
+												]
+											}
+										]
+									},
+									{
+										"field": "Rparen",
+										"value": null
+									}
+								]
+							},
+							{
+								"kind": "GenDecl",
+								"start": 269,
+								"end": 295,
+								"fields": [
+									{
+										"field": "Doc",
+										"value": null
+									},
+									{
+										"field": "TokPos",
+										"value": 269
+									},
+									{
+										"field": "Tok",
+										"value": "type"
+									},
+									{
+										"field": "Lparen",
+										"value": null
+									},
+									{
+										"field": "Specs",
+										"value": [
+											{
+												"kind": "TypeSpec",
+												"start": 274,
+												"end": 295,
+												"fields": [
+													{
+														"field": "Doc",
+														"value": null
+													},
+													{
+														"field": "Name",
+														"value": {
+															"kind": "Ident",
+															"start": 274,
+															"end": 279,
+															"fields": [
+																{
+																	"field": "NamePos",
+																	"value": 274
+																},
+																{
+																	"field": "Name",
+																	"value": "Other"
+																}
+															]
+														}
+													},
+													{
+														"field": "TypeParams",
+														"value": {
+															"kind": "FieldList",
+															"start": 279,
+															"end": 286,
+															"fields": [
+																{
+																	"field": "Opening",
+																	"value": 279
+																},
+																{
+																	"field": "List",
+																	"value": [
+																		{
+																			"kind": "Field",
+																			"start": 280,
+																			"end": 285,
+																			"fields": [
+																				{
+																					"field": "Doc",
+																					"value": null
+																				},
+																				{
+																					"field": "Names",
+																					"value": [
+																						{
+																							"kind": "Ident",
+																							"start": 280,
+																							"end": 281,
+																							"fields": [
+																								{
+																									"field": "NamePos",
+																									"value": 280
+																								},
+																								{
+																									"field": "Name",
+																									"value": "T"
+																								}
+																							]
+																						}
+																					]
+																				},
+																				{
+																					"field": "Type",
+																					"value": {
+																						"kind": "Ident",
+																						"start": 282,
+																						"end": 285,
+																						"fields": [
+																							{
+																								"field": "NamePos",
+																								"value": 282
+																							},
+																							{
+																								"field": "Name",
+																								"value": "any"
+																							}
+																						]
+																					}
+																				},
+																				{
+																					"field": "Tag",
+																					"value": null
+																				},
+																				{
+																					"field": "Comment",
+																					"value": null
+																				}
+																			]
+																		}
+																	]
+																},
+																{
+																	"field": "Closing",
+																	"value": 285
+																}
+															]
+														}
+													},
+													{
+														"field": "Assign",
+														"value": null
+													},
+													{
+														"field": "Type",
+														"value": {
+															"kind": "StructType",
+															"start": 287,
+															"end": 295,
+															"fields": [
+																{
+																	"field": "Struct",
+																	"value": 287
+																},
+																{
+																	"field": "Fields",
+																	"value": {
+																		"kind": "FieldList",
+																		"start": 293,
+																		"end": 295,
+																		"fields": [
+																			{
+																				"field": "Opening",
+																				"value": 293
+																			},
+																			{
+																				"field": "List",
+																				"value": []
+																			},
+																			{
+																				"field": "Closing",
+																				"value": 294
+																			}
+																		]
+																	}
+																},
+																{
+																	"field": "Incomplete",
+																	"value": false
+																}
+															]
+														}
+													},
+													{
+														"field": "Comment",
+														"value": null
+													}
+												]
+											}
+										]
+									},
+									{
+										"field": "Rparen",
+										"value": null
+									}
+								]
+							},
+							{
+								"kind": "GenDecl",
+								"start": 297,
+								"end": 376,
+								"fields": [
+									{
+										"field": "Doc",
+										"value": null
+									},
+									{
+										"field": "TokPos",
+										"value": 297
+									},
+									{
+										"field": "Tok",
+										"value": "type"
+									},
+									{
+										"field": "Lparen",
+										"value": null
+									},
+									{
+										"field": "Specs",
+										"value": [
+											{
+												"kind": "TypeSpec",
+												"start": 302,
+												"end": 376,
+												"fields": [
+													{
+														"field": "Doc",
+														"value": null
+													},
+													{
+														"field": "Name",
+														"value": {
+															"kind": "Ident",
+															"start": 302,
+															"end": 312,
+															"fields": [
+																{
+																	"field": "NamePos",
+																	"value": 302
+																},
+																{
+																	"field": "Name",
+																	"value": "Embeddings"
+																}
+															]
+														}
+													},
+													{
+														"field": "TypeParams",
+														"value": null
+													},
+													{
+														"field": "Assign",
+														"value": null
+													},
+													{
+														"field": "Type",
+														"value": {
+															"kind": "StructType",
+															"start": 313,
+															"end": 376,
+															"fields": [
+																{
+																	"field": "Struct",
+																	"value": 313
+																},
+																{
+																	"field": "Fields",
+																	"value": {
+																		"kind": "FieldList",
+																		"start": 320,
+																		"end": 376,
+																		"fields": [
+																			{
+																				"field": "Opening",
+																				"value": 320
+																			},
+																			{
+																				"field": "List",
+																				"value": [
+																					{
+																						"kind": "Field",
+																						"start": 323,
+																						"end": 341,
+																						"fields": [
+																							{
+																								"field": "Doc",
+																								"value": null
+																							},
+																							{
+																								"field": "Names",
+																								"value": []
+																							},
+																							{
+																								"field": "Type",
+																								"value": {
+																									"kind": "IndexExpr",
+																									"start": 323,
+																									"end": 341,
+																									"fields": [
+																										{
+																											"field": "X",
+																											"value": {
+																												"kind": "Ident",
+																												"start": 323,
+																												"end": 326,
+																												"fields": [
+																													{
+																														"field": "NamePos",
+																														"value": 323
+																													},
+																													{
+																														"field": "Name",
+																														"value": "Box"
+																													}
+																												]
+																											}
+																										},
+																										{
+																											"field": "Lbrack",
+																											"value": 326
+																										},
+																										{
+																											"field": "Index",
+																											"value": {
+																												"kind": "SelectorExpr",
+																												"start": 327,
+																												"end": 340,
+																												"fields": [
+																													{
+																														"field": "X",
+																														"value": {
+																															"kind": "Ident",
+																															"start": 327,
+																															"end": 331,
+																															"fields": [
+																																{
+																																	"field": "NamePos",
+																																	"value": 327
+																																},
+																																{
+																																	"field": "Name",
+																																	"value": "time"
+																																}
+																															]
+																														}
+																													},
+																													{
+																														"field": "Sel",
+																														"value": {
+																															"kind": "Ident",
+																															"start": 332,
+																															"end": 340,
+																															"fields": [
+																																{
+																																	"field": "NamePos",
+																																	"value": 332
+																																},
+																																{
+																																	"field": "Name",
+																																	"value": "Duration"
+																																}
+																															]
+																														}
+																													}
+																												]
+																											}
+																										},
+																										{
+																											"field": "Rbrack",
+																											"value": 340
+																										}
+																									]
+																								}
+																							},
+																							{
+																								"field": "Tag",
+																								"value": null
+																							},
+																							{
+																								"field": "Comment",
+																								"value": null
+																							}
+																						]
+																					},
+																					{
+																						"kind": "Field",
+																						"start": 343,
+																						"end": 359,
+																						"fields": [
+																							{
+																								"field": "Doc",
+																								"value": null
+																							},
+																							{
+																								"field": "Names",
+																								"value": []
+																							},
+																							{
+																								"field": "Type",
+																								"value": {
+																									"kind": "IndexExpr",
+																									"start": 343,
+																									"end": 359,
+																									"fields": [
+																										{
+																											"field": "X",
+																											"value": {
+																												"kind": "Ident",
+																												"start": 343,
+																												"end": 348,
+																												"fields": [
+																													{
+																														"field": "NamePos",
+																														"value": 343
+																													},
+																													{
+																														"field": "Name",
+																														"value": "Other"
+																													}
+																												]
+																											}
+																										},
+																										{
+																											"field": "Lbrack",
+																											"value": 348
+																										},
+																										{
+																											"field": "Index",
+																											"value": {
+																												"kind": "SelectorExpr",
+																												"start": 349,
+																												"end": 358,
+																												"fields": [
+																													{
+																														"field": "X",
+																														"value": {
+																															"kind": "Ident",
+																															"start": 349,
+																															"end": 353,
+																															"fields": [
+																																{
+																																	"field": "NamePos",
+																																	"value": 349
+																																},
+																																{
+																																	"field": "Name",
+																																	"value": "time"
+																																}
+																															]
+																														}
+																													},
+																													{
+																														"field": "Sel",
+																														"value": {
+																															"kind": "Ident",
+																															"start": 354,
+																															"end": 358,
+																															"fields": [
+																																{
+																																	"field": "NamePos",
+																																	"value": 354
+																																},
+																																{
+																																	"field": "Name",
+																																	"value": "Time"
+																																}
+																															]
+																														}
+																													}
+																												]
+																											}
+																										},
+																										{
+																											"field": "Rbrack",
+																											"value": 358
+																										}
+																									]
+																								}
+																							},
+																							{
+																								"field": "Tag",
+																								"value": null
+																							},
+																							{
+																								"field": "Comment",
+																								"value": null
+																							}
+																						]
+																					},
+																					{
+																						"kind": "Field",
+																						"start": 361,
+																						"end": 374,
+																						"fields": [
+																							{
+																								"field": "Doc",
+																								"value": null
+																							},
+																							{
+																								"field": "Names",
+																								"value": [
+																									{
+																										"kind": "Ident",
+																										"start": 361,
+																										"end": 367,
+																										"fields": [
+																											{
+																												"field": "NamePos",
+																												"value": 361
+																											},
+																											{
+																												"field": "Name",
+																												"value": "Length"
+																											}
+																										]
+																									}
+																								]
+																							},
+																							{
+																								"field": "Type",
+																								"value": {
+																									"kind": "ArrayType",
+																									"start": 368,
+																									"end": 374,
+																									"fields": [
+																										{
+																											"field": "Lbrack",
+																											"value": 368
+																										},
+																										{
+																											"field": "Len",
+																											"value": {
+																												"kind": "BasicLit",
+																												"start": 369,
+																												"end": 370,
+																												"fields": [
+																													{
+																														"field": "ValuePos",
+																														"value": 369
+																													},
+																													{
+																														"field": "ValueEnd",
+																														"value": 370
+																													},
+																													{
+																														"field": "Kind",
+																														"value": "INT"
+																													},
+																													{
+																														"field": "Value",
+																														"value": "2"
+																													}
+																												]
+																											}
+																										},
+																										{
+																											"field": "Elt",
+																											"value": {
+																												"kind": "Ident",
+																												"start": 371,
+																												"end": 374,
+																												"fields": [
+																													{
+																														"field": "NamePos",
+																														"value": 371
+																													},
+																													{
+																														"field": "Name",
+																														"value": "int"
+																													}
+																												]
+																											}
+																										}
+																									]
+																								}
+																							},
+																							{
+																								"field": "Tag",
+																								"value": null
+																							},
+																							{
+																								"field": "Comment",
+																								"value": null
+																							}
+																						]
+																					}
+																				]
+																			},
+																			{
+																				"field": "Closing",
+																				"value": 375
+																			}
+																		]
+																	}
+																},
+																{
+																	"field": "Incomplete",
+																	"value": false
+																}
+															]
+														}
+													},
+													{
+														"field": "Comment",
+														"value": null
+													}
+												]
+											}
+										]
+									},
+									{
+										"field": "Rparen",
+										"value": null
+									}
+								]
+							}
+						]
+					},
+					{
+						"field": "FileStart",
+						"value": 0
+					},
+					{
+						"field": "FileEnd",
+						"value": 377
+					},
+					{
+						"field": "Imports",
+						"value": [
+							{
+								"kind": "ImportSpec",
+								"start": 22,
+								"end": 28,
+								"fields": [
+									{
+										"field": "Doc",
+										"value": null
+									},
+									{
+										"field": "Name",
+										"value": null
+									},
+									{
+										"field": "Path",
+										"value": {
+											"kind": "BasicLit",
+											"start": 22,
+											"end": 28,
+											"fields": [
+												{
+													"field": "ValuePos",
+													"value": 22
+												},
+												{
+													"field": "ValueEnd",
+													"value": 28
+												},
+												{
+													"field": "Kind",
+													"value": "STRING"
+												},
+												{
+													"field": "Value",
+													"value": "\"time\""
+												}
+											]
+										}
+									},
+									{
+										"field": "Comment",
+										"value": null
+									},
+									{
+										"field": "EndPos",
+										"value": null
+									}
+								]
+							}
+						]
+					},
+					{
+						"field": "Comments",
+						"value": []
+					},
+					{
+						"field": "GoVersion",
+						"value": ""
+					}
+				]
+			}
+		},
 		{
 			"id": "Surface",
 			"sourceName": "Surface.go",
@@ -14482,6 +16809,11 @@
 		}
 	],
 	"rejected": [
+		{
+			"id": "GenericMethodSemicolon",
+			"sourceName": "GenericMethodSemicolon.go",
+			"source": "package go127\n\ntype Box[T any] struct{}\n\nfunc (box Box[T]) Map[U any]\n(transform func(T) U) U {\n\tpanic(\"unreachable\")\n}\n"
+		},
 		{
 			"id": "IncompleteSelect",
 			"sourceName": "IncompleteSelect.go",
