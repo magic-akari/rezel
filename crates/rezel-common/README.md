@@ -60,7 +60,8 @@ making the generic tree language-specific.
 
 `parse_mixed` can parse mounted sublanguages and selected overlay ranges. The
 host and mounted trees retain their own language node sets while sharing the
-common tree interface.
+common tree interface. Mixed parsing discovers nested regions in batches and
+advances the selected parsers across successive calls.
 
 ## Parse lifecycle
 

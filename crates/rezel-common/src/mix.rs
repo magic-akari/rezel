@@ -1,11 +1,12 @@
 use std::fmt;
 use std::sync::Arc;
 
-use crate::parse::run_to_completion;
 use crate::{
     Input, IterMode, MountedTree, ParseError, ParseErrorKind, ParseRequest, ParseWrapper, Parser,
-    PartialParse, SyntaxNode, TextRange, TextSize, Tree, TreeCursor, mounted_prop,
+    PartialParse, StringInput, SyntaxNode, TextRange, TextSize, Tree, TreeCursor, mounted_prop,
 };
+
+const SCAN_WORK_LIMIT: usize = 2_000;
 
 /// Result of an overlay predicate.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -69,42 +70,78 @@ pub type MixedParseSpec = Arc<dyn Fn(&SyntaxNode, &dyn Input) -> Option<NestedPa
 pub fn parse_mixed(spec: MixedParseSpec) -> ParseWrapper {
     Arc::new(move |base, request| {
         Box::new(MixedParse {
-            base: Some(base),
+            phase: MixedPhase::Outer(base),
             request,
             spec: Arc::clone(&spec),
-            result: None,
             stopped_at: None,
         })
     })
 }
 
 struct MixedParse {
-    base: Option<Box<dyn PartialParse>>,
+    phase: MixedPhase,
     request: ParseRequest,
     spec: MixedParseSpec,
-    result: Option<Tree>,
     stopped_at: Option<TextSize>,
+}
+
+enum MixedPhase {
+    Outer(Box<dyn PartialParse>),
+    Scan(InnerScan),
+    Inner(InnerParses),
+    Done,
+}
+
+impl MixedParse {
+    fn start(&self) -> TextSize {
+        self.request
+            .selected_ranges()
+            .first()
+            .map_or(TextSize::from(0), |range| range.start())
+    }
+
+    fn end(&self) -> TextSize {
+        self.request
+            .selected_ranges()
+            .last()
+            .map_or_else(|| self.request.input().len(), |range| range.end())
+    }
 }
 
 impl PartialParse for MixedParse {
     fn advance(&mut self) -> Result<Option<Tree>, ParseError> {
-        if let Some(result) = self.result.take() {
-            return Ok(Some(result));
+        if let MixedPhase::Outer(base) = &mut self.phase {
+            let Some(tree) = base.advance()? else {
+                return Ok(None);
+            };
+            self.phase = MixedPhase::Scan(InnerScan::new(tree, self.start()));
         }
-        let Some(base) = self.base.as_mut() else {
-            return Ok(None);
-        };
-        let Some(tree) = base.advance()? else {
-            return Ok(None);
-        };
-        self.base = None;
-        Ok(Some(mount_inner_parses(&tree, &self.request, &self.spec)?))
+        if let MixedPhase::Scan(scan) = &mut self.phase {
+            if !scan.advance(&self.request, &self.spec, self.stopped_at)? {
+                return Ok(None);
+            }
+            let tree = scan.cursor.root_tree();
+            let jobs = std::mem::take(&mut scan.jobs);
+            self.phase = MixedPhase::Inner(InnerParses::new(tree, jobs));
+        }
+        if let MixedPhase::Inner(inner) = &mut self.phase
+            && inner.advance(&self.request, self.stopped_at)?
+        {
+            let tree = inner.tree.clone();
+            self.phase = MixedPhase::Done;
+            return Ok(Some(tree));
+        }
+        Ok(None)
     }
 
     fn parsed_position(&self) -> TextSize {
-        self.base
-            .as_ref()
-            .map_or_else(|| self.request.input().len(), |base| base.parsed_position())
+        let position = match &self.phase {
+            MixedPhase::Outer(_) => self.start(),
+            MixedPhase::Scan(scan) => scan.parsed_position(),
+            MixedPhase::Inner(inner) => inner.parsed_position(self.end()),
+            MixedPhase::Done => self.end(),
+        };
+        self.stopped_at.map_or(position, |stop| position.min(stop))
     }
 
     fn stop_at(&mut self, position: TextSize) -> Result<(), ParseError> {
@@ -122,10 +159,16 @@ impl PartialParse for MixedParse {
                 "a parse stop position cannot move forward",
             ));
         }
-        self.stopped_at = Some(position);
-        if let Some(base) = self.base.as_mut() {
-            base.stop_at(position)?;
+        match &mut self.phase {
+            MixedPhase::Outer(base) => base.stop_at(position)?,
+            MixedPhase::Inner(inner) => {
+                if let Some(active) = &mut inner.active {
+                    active.stop_at(position)?;
+                }
+            }
+            MixedPhase::Scan(_) | MixedPhase::Done => {}
         }
+        self.stopped_at = Some(position);
         Ok(())
     }
 
@@ -134,38 +177,148 @@ impl PartialParse for MixedParse {
     }
 }
 
-fn mount_inner_parses(
-    tree: &Tree,
-    request: &ParseRequest,
-    spec: &MixedParseSpec,
-) -> Result<Tree, ParseError> {
-    let (tree, jobs) = collect_inner_parses(tree, request, spec)?;
-    for job in jobs {
-        let inner_tree = if job.ranges.is_empty() {
-            job.parser.parse("")?
-        } else {
-            let inner_request = ParseRequest::ranges(Arc::clone(request.input()), job.ranges)?;
-            run_to_completion(job.parser.create_parse(inner_request)?)?
-        };
-        job.target.set_prop(
-            mounted_prop(),
-            MountedTree {
-                tree: inner_tree,
-                overlay: job.overlay,
-                parser: job.parser,
-                bracketed: job.bracketed,
-            },
-        );
-    }
-    Ok(tree)
-}
-
 struct InnerParseJob {
     parser: Arc<dyn Parser>,
     ranges: Vec<TextRange>,
     overlay: Option<Arc<[TextRange]>>,
     bracketed: bool,
     target: Tree,
+    target_start: TextSize,
+}
+
+impl InnerParseJob {
+    fn start(&self) -> TextSize {
+        self.ranges
+            .first()
+            .map_or(self.target_start, |range| range.start())
+    }
+
+    fn start_parse(
+        mut self,
+        request: &ParseRequest,
+        stopped_at: Option<TextSize>,
+    ) -> Result<ActiveInnerParse, ParseError> {
+        let start = self.start();
+        let end = self.ranges.last().map_or(start, |range| range.end());
+        let ranges = std::mem::take(&mut self.ranges);
+        let request = if ranges.is_empty() {
+            ParseRequest::full(Arc::new(StringInput::try_new("")?))
+        } else {
+            ParseRequest::ranges(Arc::clone(request.input()), ranges)?
+        };
+        let parse = self.parser.create_parse(request)?;
+        let mut active = ActiveInnerParse {
+            job: self,
+            parse,
+            start,
+            end,
+        };
+        if let Some(stop) = stopped_at {
+            active.stop_at(stop)?;
+        }
+        Ok(active)
+    }
+}
+
+struct ActiveInnerParse {
+    job: InnerParseJob,
+    parse: Box<dyn PartialParse>,
+    start: TextSize,
+    end: TextSize,
+}
+
+impl ActiveInnerParse {
+    fn stop_at(&mut self, position: TextSize) -> Result<(), ParseError> {
+        if self.start < self.end && position < self.end {
+            self.parse.stop_at(position)?;
+        }
+        Ok(())
+    }
+
+    fn mount(self, tree: Tree) {
+        self.job.target.set_prop(
+            mounted_prop(),
+            MountedTree {
+                tree,
+                overlay: self.job.overlay,
+                parser: self.job.parser,
+                bracketed: self.job.bracketed,
+            },
+        );
+    }
+}
+
+struct QueuedInnerParse {
+    job: InnerParseJob,
+    earliest_start: TextSize,
+}
+
+struct InnerParses {
+    tree: Tree,
+    pending: Vec<QueuedInnerParse>,
+    active: Option<ActiveInnerParse>,
+}
+
+impl InnerParses {
+    fn new(tree: Tree, jobs: Vec<Option<InnerParseJob>>) -> Self {
+        let mut earliest_start = TextSize::from(u32::MAX);
+        // Preserve discovery order even when a later job starts earlier in
+        // the input, as with explicitly selected overlay ranges.
+        let pending = jobs
+            .into_iter()
+            .rev()
+            .flatten()
+            .map(|job| {
+                earliest_start = earliest_start.min(job.start());
+                QueuedInnerParse {
+                    job,
+                    earliest_start,
+                }
+            })
+            .collect();
+        Self {
+            tree,
+            pending,
+            active: None,
+        }
+    }
+
+    fn parsed_position(&self, end: TextSize) -> TextSize {
+        let pending = self
+            .pending
+            .last()
+            .map_or(end, |queued| queued.earliest_start);
+        self.active.as_ref().map_or(pending, |active| {
+            pending.min(active.parse.parsed_position().max(active.start))
+        })
+    }
+
+    fn advance(
+        &mut self,
+        request: &ParseRequest,
+        stopped_at: Option<TextSize>,
+    ) -> Result<bool, ParseError> {
+        let active = if let Some(active) = self.active.as_mut() {
+            active
+        } else {
+            let Some(queued) = self.pending.pop() else {
+                return Ok(true);
+            };
+            if stopped_at.is_some_and(|stop| queued.job.start() >= stop) {
+                return Ok(self.pending.is_empty());
+            }
+            self.active
+                .insert(queued.job.start_parse(request, stopped_at)?)
+        };
+        let Some(tree) = active.parse.advance()? else {
+            return Ok(false);
+        };
+        self.active
+            .take()
+            .expect("the inner parse has finished")
+            .mount(tree);
+        Ok(self.pending.is_empty())
+    }
 }
 
 struct ActiveOverlay {
@@ -192,158 +345,242 @@ enum Coverage {
     Full,
 }
 
-fn collect_inner_parses(
-    tree: &Tree,
-    request: &ParseRequest,
-    spec: &MixedParseSpec,
-) -> Result<(Tree, Vec<InnerParseJob>), ParseError> {
-    let mut jobs: Vec<Option<InnerParseJob>> = Vec::new();
-    let mut overlays: Vec<ActiveOverlay> = Vec::new();
-    let mut covered: Vec<CoveredRanges> = Vec::new();
-    let mut cursor = tree.cursor(IterMode::INCLUDE_ANONYMOUS | IterMode::IGNORE_MOUNTS);
-    'scan: loop {
-        let node = cursor.node();
-        let coverage = covered
-            .last()
-            .map_or(Coverage::None, |state| cover(&state.ranges, node.range()));
-
-        let enter = if coverage == Coverage::None {
-            visit_uncovered_node(
-                &mut cursor,
-                &node,
-                request,
-                spec,
-                &mut jobs,
-                &mut overlays,
-                &mut covered,
-            )?
-        } else {
-            coverage == Coverage::Partial
-        };
-
-        if enter && cursor.first_child() {
-            if let Some(active) = overlays.last_mut() {
-                active.depth += 1;
-            }
-            if let Some(state) = covered.last_mut() {
-                state.depth += 1;
-            }
-            continue;
-        }
-
-        finish_zero_depth_scopes(&mut overlays, &mut covered, &mut jobs, request)?;
-        loop {
-            if cursor.next_sibling() {
-                break;
-            }
-            if !cursor.parent() {
-                break 'scan;
-            }
-            leave_scopes(&mut overlays, &mut covered, &mut jobs, request)?;
-        }
-    }
-    Ok((cursor.root_tree(), jobs.into_iter().flatten().collect()))
+struct InnerScan {
+    cursor: TreeCursor,
+    jobs: Vec<Option<InnerParseJob>>,
+    overlays: Vec<ActiveOverlay>,
+    covered: Vec<CoveredRanges>,
+    earliest_job: Option<TextSize>,
+    visit_node: bool,
 }
 
-fn visit_uncovered_node(
-    cursor: &mut TreeCursor,
-    node: &SyntaxNode,
-    request: &ParseRequest,
-    spec: &MixedParseSpec,
-    jobs: &mut Vec<Option<InnerParseJob>>,
-    overlays: &mut Vec<ActiveOverlay>,
-    covered: &mut Vec<CoveredRanges>,
-) -> Result<bool, ParseError> {
-    let node_range = node.range();
-    let node_from = node.from();
-    let nested = if node.node_type().is_anonymous() {
-        None
-    } else {
-        spec(node, request.input().as_ref())
-    };
-    let nested = nested
-        .filter(|nested| !node_range.is_empty() || matches!(nested.overlay, Overlay::Replace));
-    let Some(nested) = nested else {
-        if let Some(active) = overlays.last_mut() {
-            let candidate = match (active.predicate)(node) {
-                OverlayMatch::None => None,
-                OverlayMatch::Node => Some(node.range()),
-                OverlayMatch::Range(range) => Some(range),
-            };
-            if let Some(candidate) = candidate
-                && !candidate.is_empty()
-            {
-                push_range(&mut active.ranges, candidate);
+impl InnerScan {
+    fn new(tree: Tree, start: TextSize) -> Self {
+        Self {
+            cursor: TreeCursor::from_tree(
+                tree,
+                start,
+                IterMode::INCLUDE_ANONYMOUS | IterMode::IGNORE_MOUNTS,
+            ),
+            jobs: Vec::new(),
+            overlays: Vec::new(),
+            covered: Vec::new(),
+            earliest_job: None,
+            visit_node: true,
+        }
+    }
+
+    fn parsed_position(&self) -> TextSize {
+        let position = if self.visit_node {
+            self.cursor.from()
+        } else {
+            self.cursor.to()
+        };
+        self.earliest_job
+            .into_iter()
+            .chain(self.overlays.first().map(|overlay| overlay.start))
+            .fold(position, TextSize::min)
+    }
+
+    fn advance(
+        &mut self,
+        request: &ParseRequest,
+        spec: &MixedParseSpec,
+        stopped_at: Option<TextSize>,
+    ) -> Result<bool, ParseError> {
+        for _ in 0..SCAN_WORK_LIMIT {
+            if self.visit_node {
+                let enter = if stopped_at.is_some_and(|stop| self.cursor.from() >= stop) {
+                    false
+                } else {
+                    self.visit(request, spec)?
+                };
+                if enter && self.cursor.first_child() {
+                    self.enter_scopes();
+                    continue;
+                }
+                self.finish_zero_depth_scopes(request)?;
+                self.visit_node = false;
+            }
+
+            if self.cursor.next_sibling() {
+                self.visit_node = true;
+            } else if self.cursor.parent() {
+                self.leave_scopes(request)?;
+            } else {
+                return Ok(true);
             }
         }
-        return Ok(true);
-    };
+        Ok(false)
+    }
 
-    let was_packed = cursor.tree().is_none();
-    let target = cursor.materialize_current(|old, new| {
-        replace_materialized_targets(jobs, overlays, covered, old, new);
-    });
-    if was_packed {
-        if let Some(active) = overlays.last_mut() {
+    fn enter_scopes(&mut self) {
+        if let Some(active) = self.overlays.last_mut() {
             active.depth += 1;
         }
-        if let Some(state) = covered.last_mut() {
+        if let Some(state) = self.covered.last_mut() {
             state.depth += 1;
         }
     }
-    match nested.overlay {
-        Overlay::Replace => {
-            let requested = if node_range.is_empty() {
-                Vec::new()
-            } else {
-                vec![node_range]
-            };
-            let ranges = intersect_ranges(request.selected_ranges(), &requested);
-            jobs.push(Some(InnerParseJob {
-                parser: nested.parser,
-                ranges,
-                overlay: None,
-                bracketed: nested.bracketed,
-                target,
-            }));
-            Ok(false)
+
+    fn leave_scopes(&mut self, request: &ParseRequest) -> Result<(), ParseError> {
+        if let Some(active) = self.overlays.last_mut() {
+            active.depth -= 1;
         }
-        Overlay::Ranges(ranges) => {
+        if let Some(state) = self.covered.last_mut() {
+            state.depth -= 1;
+        }
+        self.finish_zero_depth_scopes(request)
+    }
+
+    fn finish_zero_depth_scopes(&mut self, request: &ParseRequest) -> Result<(), ParseError> {
+        if let Some(active) = self.overlays.pop_if(|active| active.depth == 0)
+            && !active.ranges.is_empty()
+        {
+            validate_inner_ranges(request.input().len(), &active.ranges)?;
+            let ranges = intersect_ranges(request.selected_ranges(), &active.ranges);
             if !ranges.is_empty() {
-                validate_inner_ranges(request.input().len(), &ranges)?;
-                let parse_ranges = intersect_ranges(request.selected_ranges(), &ranges);
-                if !parse_ranges.is_empty() {
-                    let job_index = jobs.len();
-                    jobs.push(Some(InnerParseJob {
-                        parser: nested.parser,
-                        ranges: parse_ranges.clone(),
-                        overlay: Some(relative_ranges(&ranges, node_from)),
-                        bracketed: nested.bracketed,
-                        target,
-                    }));
-                    covered.push(CoveredRanges {
-                        ranges: parse_ranges,
-                        job_index,
-                        depth: 0,
-                    });
+                self.queue(
+                    active.insertion_index,
+                    InnerParseJob {
+                        parser: active.parser,
+                        ranges,
+                        overlay: Some(relative_ranges(&active.ranges, active.start)),
+                        bracketed: active.bracketed,
+                        target: active.target,
+                        target_start: active.start,
+                    },
+                );
+            }
+        }
+        self.covered.pop_if(|state| state.depth == 0);
+        Ok(())
+    }
+
+    fn queue(&mut self, index: usize, job: InnerParseJob) {
+        let start = job.start();
+        self.earliest_job = Some(
+            self.earliest_job
+                .map_or(start, |position| position.min(start)),
+        );
+        if index == self.jobs.len() {
+            self.jobs.push(Some(job));
+        } else {
+            self.jobs[index] = Some(job);
+        }
+    }
+
+    fn visit(&mut self, request: &ParseRequest, spec: &MixedParseSpec) -> Result<bool, ParseError> {
+        let node = self.cursor.node();
+        let node_range = node.range();
+        let coverage = self
+            .covered
+            .last()
+            .map_or(Coverage::None, |state| cover(&state.ranges, node_range));
+        if coverage != Coverage::None {
+            return Ok(coverage == Coverage::Partial);
+        }
+        let nested = if node.node_type().is_anonymous() {
+            None
+        } else {
+            spec(&node, request.input().as_ref())
+        };
+        let nested = nested
+            .filter(|nested| !node_range.is_empty() || matches!(nested.overlay, Overlay::Replace));
+        let Some(nested) = nested else {
+            if let Some(active) = self.overlays.last_mut() {
+                let candidate = match (active.predicate)(&node) {
+                    OverlayMatch::None => None,
+                    OverlayMatch::Node => Some(node_range),
+                    OverlayMatch::Range(range) => Some(range),
+                };
+                if let Some(candidate) = candidate
+                    && !candidate.is_empty()
+                {
+                    push_range(&mut active.ranges, candidate);
                 }
             }
-            Ok(true)
+            return Ok(true);
+        };
+        self.schedule(nested, node_range, request)
+    }
+
+    fn schedule(
+        &mut self,
+        nested: NestedParse,
+        node_range: TextRange,
+        request: &ParseRequest,
+    ) -> Result<bool, ParseError> {
+        let was_packed = self.cursor.tree().is_none();
+        let target = self.cursor.materialize_current(|old, new| {
+            replace_materialized_targets(
+                &mut self.jobs,
+                &mut self.overlays,
+                &self.covered,
+                old,
+                new,
+            );
+        });
+        if was_packed {
+            self.enter_scopes();
         }
-        Overlay::Predicate(predicate) => {
-            let insertion_index = jobs.len();
-            jobs.push(None);
-            overlays.push(ActiveOverlay {
-                parser: nested.parser,
-                predicate,
-                ranges: Vec::new(),
-                bracketed: nested.bracketed,
-                target,
-                start: node_from,
-                insertion_index,
-                depth: 0,
-            });
-            Ok(true)
+        let index = self.jobs.len();
+        let start = node_range.start();
+        match nested.overlay {
+            Overlay::Replace => {
+                let ranges = intersect_ranges(request.selected_ranges(), &[node_range]);
+                self.queue(
+                    index,
+                    InnerParseJob {
+                        parser: nested.parser,
+                        ranges,
+                        overlay: None,
+                        bracketed: nested.bracketed,
+                        target,
+                        target_start: start,
+                    },
+                );
+                Ok(false)
+            }
+            Overlay::Ranges(ranges) => {
+                if !ranges.is_empty() {
+                    validate_inner_ranges(request.input().len(), &ranges)?;
+                    let parse_ranges = intersect_ranges(request.selected_ranges(), &ranges);
+                    if !parse_ranges.is_empty() {
+                        self.covered.push(CoveredRanges {
+                            ranges: parse_ranges.clone(),
+                            job_index: index,
+                            depth: 0,
+                        });
+                        self.queue(
+                            index,
+                            InnerParseJob {
+                                parser: nested.parser,
+                                ranges: parse_ranges,
+                                overlay: Some(relative_ranges(&ranges, start)),
+                                bracketed: nested.bracketed,
+                                target,
+                                target_start: start,
+                            },
+                        );
+                    }
+                }
+                Ok(true)
+            }
+            Overlay::Predicate(predicate) => {
+                self.jobs.push(None);
+                self.overlays.push(ActiveOverlay {
+                    parser: nested.parser,
+                    predicate,
+                    ranges: Vec::new(),
+                    bracketed: nested.bracketed,
+                    target,
+                    start,
+                    insertion_index: index,
+                    depth: 0,
+                });
+                Ok(true)
+            }
         }
     }
 }
@@ -386,65 +623,6 @@ fn push_range(ranges: &mut Vec<TextRange>, candidate: TextRange) {
     } else {
         ranges.push(candidate);
     }
-}
-
-fn finish_zero_depth_scopes(
-    overlays: &mut Vec<ActiveOverlay>,
-    covered: &mut Vec<CoveredRanges>,
-    jobs: &mut [Option<InnerParseJob>],
-    request: &ParseRequest,
-) -> Result<(), ParseError> {
-    if let Some(active) = overlays.pop_if(|active| active.depth == 0) {
-        finish_overlay(active, jobs, request)?;
-    }
-    covered.pop_if(|state| state.depth == 0);
-    Ok(())
-}
-
-fn leave_scopes(
-    overlays: &mut Vec<ActiveOverlay>,
-    covered: &mut Vec<CoveredRanges>,
-    jobs: &mut [Option<InnerParseJob>],
-    request: &ParseRequest,
-) -> Result<(), ParseError> {
-    if let Some(active) = overlays.last_mut() {
-        active.depth -= 1;
-        if active.depth == 0 {
-            let active = overlays.pop().expect("an active overlay is present");
-            finish_overlay(active, jobs, request)?;
-        }
-    }
-    if let Some(state) = covered.last_mut() {
-        state.depth -= 1;
-        if state.depth == 0 {
-            covered.pop();
-        }
-    }
-    Ok(())
-}
-
-fn finish_overlay(
-    active: ActiveOverlay,
-    jobs: &mut [Option<InnerParseJob>],
-    request: &ParseRequest,
-) -> Result<(), ParseError> {
-    if active.ranges.is_empty() {
-        return Ok(());
-    }
-    validate_inner_ranges(request.input().len(), &active.ranges)?;
-    let parse_ranges = intersect_ranges(request.selected_ranges(), &active.ranges);
-    if parse_ranges.is_empty() {
-        return Ok(());
-    }
-    let job = InnerParseJob {
-        parser: active.parser,
-        ranges: parse_ranges,
-        overlay: Some(relative_ranges(&active.ranges, active.start)),
-        bracketed: active.bracketed,
-        target: active.target,
-    };
-    jobs[active.insertion_index] = Some(job);
-    Ok(())
 }
 
 fn cover(ranges: &[TextRange], node: TextRange) -> Coverage {

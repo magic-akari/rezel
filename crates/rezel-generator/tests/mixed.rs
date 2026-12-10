@@ -1,10 +1,11 @@
 //! Mixed-language parser conformance cases.
 
 use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 use rezel_common::{
-    NestedParse, Overlay, OverlayMatch, Parser, SyntaxNode, TextRange, TextSize, mounted_prop,
-    parse_mixed,
+    IterMode, NestedParse, Overlay, OverlayMatch, ParseRequest, Parser, StringInput, SyntaxNode,
+    TextRange, TextSize, mounted_prop, parse_mixed,
 };
 use rezel_lr::LRParser;
 
@@ -95,6 +96,98 @@ fn supports_basic_nesting() {
         inner.first_child().unwrap().range(),
         TextRange::new(size(2), size(5))
     );
+}
+
+#[test]
+fn stops_discovering_and_mounting_regions_after_the_requested_position() {
+    let regions = 2_500;
+    let source = "[[.]]".repeat(regions);
+    let visits = Arc::new(AtomicUsize::new(0));
+    let inner: Arc<dyn Parser> = Arc::new(parser(&basic_inner::LANGUAGE));
+    let mixed = parser(&basic_outer::LANGUAGE).with_wrapper(parse_mixed(Arc::new({
+        let visits = Arc::clone(&visits);
+        move |node, _| {
+            (node.name().as_ref() == "NestContent").then(|| {
+                visits.fetch_add(1, Ordering::Relaxed);
+                replacement(Arc::clone(&inner))
+            })
+        }
+    })));
+    let mut partial = mixed
+        .start_parse(Arc::new(StringInput::try_new(source).unwrap()))
+        .unwrap();
+
+    let mut position = partial.parsed_position();
+    while visits.load(Ordering::Relaxed) == 0 {
+        assert!(partial.advance().unwrap().is_none());
+        assert!(partial.parsed_position() >= position);
+        position = partial.parsed_position();
+    }
+    let first_batch = visits.load(Ordering::Relaxed);
+    assert!(first_batch < regions);
+
+    let stop = size(22);
+    partial.stop_at(stop).unwrap();
+    let tree = loop {
+        if let Some(tree) = partial.advance().unwrap() {
+            break tree;
+        }
+        assert!(partial.parsed_position() >= position);
+        position = partial.parsed_position();
+    };
+    assert_eq!(visits.load(Ordering::Relaxed), first_batch);
+
+    let mut cursor = tree.cursor(IterMode::IGNORE_MOUNTS);
+    cursor.move_to(size(17), 1);
+    assert!(cursor.node().prop(mounted_prop()).is_some());
+    cursor.move_to(stop, 1);
+    assert!(cursor.node().prop(mounted_prop()).is_none());
+}
+
+#[test]
+fn retains_open_overlay_ranges_across_scan_batches() {
+    let regions = 2_500;
+    let source = "[[.]]".repeat(regions);
+    let inner: Arc<dyn Parser> = Arc::new(parser(&blob::LANGUAGE));
+    let mixed =
+        parser(&basic_outer::LANGUAGE).with_wrapper(parse_mixed(Arc::new(move |node, _| {
+            (node.name().as_ref() == "O").then(|| {
+                overlay(
+                    Arc::clone(&inner),
+                    Overlay::Predicate(Arc::new(|node| {
+                        if node.name().as_ref() == "NestContent" {
+                            OverlayMatch::Node
+                        } else {
+                            OverlayMatch::None
+                        }
+                    })),
+                )
+            })
+        })));
+    let tree = mixed.parse(&source).unwrap();
+    let mounted = tree.prop(mounted_prop()).unwrap();
+    assert_eq!(mounted.overlay.unwrap().len(), regions);
+}
+
+#[test]
+fn selects_nested_regions_in_raw_input_coordinates() {
+    let inner: Arc<dyn Parser> = Arc::new(parser(&basic_inner::LANGUAGE));
+    let mixed =
+        parser(&basic_outer::LANGUAGE).with_wrapper(parse_mixed(Arc::new(move |node, input| {
+            (node.name().as_ref() == "NestContent").then(|| {
+                assert_eq!(input.read(node.range()), ".");
+                replacement(Arc::clone(&inner))
+            })
+        })));
+    let input = Arc::new(StringInput::try_new("源 [[.]]").unwrap());
+    let request = ParseRequest::ranges(input, vec![TextRange::new(size(4), size(9))]).unwrap();
+    let mut partial = mixed.create_parse(request).unwrap();
+    let tree = loop {
+        if let Some(tree) = partial.advance().unwrap() {
+            break tree;
+        }
+    };
+    assert_eq!(tree.to_string(), "O(Start,I(Dot),End)");
 }
 
 #[test]

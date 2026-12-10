@@ -1,8 +1,10 @@
 # Third-party notices
 
 This crate is a source-aligned Rust rewrite of the supported portions of
-`@lezer/common` 1.5.2, pinned at commit
-`de5f96276a2954c249de1475e8b03f79c20d9ce4`.
+`@lezer/common` 1.5.7, pinned at commit
+`885cff0d1b1623eb4c684ae2dda0e14624cb4543`.
+
+Source: <https://code.haverbeke.berlin/lezer/common>
 
 The upstream implementation is distributed under the following MIT License:
 

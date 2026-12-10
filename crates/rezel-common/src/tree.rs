@@ -2675,7 +2675,7 @@ impl Clone for TreeCursor {
 }
 
 impl TreeCursor {
-    fn from_tree(tree: Tree, from: TextSize, mode: IterMode) -> Self {
+    pub(crate) fn from_tree(tree: Tree, from: TextSize, mode: IterMode) -> Self {
         let mode = IterMode(mode.0 & !IterMode::ENTER_BRACKETED.0);
         Self {
             tree_path: Arc::new(vec![CursorTreeFrame {

@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "repository": "https://github.com/lezer-parser/common",
-  "commit": "de5f96276a2954c249de1475e8b03f79c20d9ce4",
+  "repository": "https://code.haverbeke.berlin/lezer/common",
+  "commit": "885cff0d1b1623eb4c684ae2dda0e14624cb4543",
   "source": "src/tree.ts",
-  "blob_oid": "ebc88f97ecc0353796930b118b62796680cc6afc",
+  "blob_oid": "0f87a3c478a478455eafca623f476997f8ff1694",
   "symbols": [
     "Balance",
     "Balance.BranchFactor",

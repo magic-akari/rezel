@@ -5,8 +5,8 @@ name = "rezel-common"
 source_root = "crates/rezel-common/src"
 
 [upstream]
-repository = "https://github.com/lezer-parser/common"
-commit = "de5f96276a2954c249de1475e8b03f79c20d9ce4"
+repository = "https://code.haverbeke.berlin/lezer/common"
+commit = "885cff0d1b1623eb4c684ae2dda0e14624cb4543"
 
 [[snapshot]]
 source = "src/tree.ts"
@@ -86,9 +86,10 @@ evidence_files = ["crates/rezel-common/tests/input.rs"]
 rust_file = "mix.rs"
 classification = "adapted"
 upstream_file = "src/mix.ts"
-upstream_symbols = ["NestedParse", "parseMixed", "MixedParse", "checkRanges", "punchRanges"]
-invariant = "Mixed parsing completes the outer parse, parses selected nested ranges, and mounts replacement or overlay trees."
-representation = "Incremental fragment and reuse paths are excluded, and packed targets are materialized before mounting."
+upstream_symbols = ["NestedParse", "parseMixed", "InnerScan", "MixedParse", "checkRanges", "punchRanges"]
+invariant = "Mixed parsing completes the outer parse, finds nested regions in bounded batches, and advances inner parsers before mounting replacement or overlay trees."
+representation = "A resumable cursor retains active overlay scopes and packed mount targets. Nested parsers use the request's original byte coordinates. Incremental fragment and reuse paths are excluded."
+evidence_files = ["crates/rezel-generator/tests/mixed.rs"]
 
 [[scope]]
 rust_file = "typed.rs"
