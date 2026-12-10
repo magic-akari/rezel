@@ -4,9 +4,9 @@
 #[repr(C, align(64))]
 #[derive(zerocopy::FromBytes, zerocopy::Immutable)]
 struct GeneratedTables {
-    states: [u32; 4830usize],
-    state_data: [u16; 8904usize],
-    goto: [u16; 3159usize],
+    states: [u32; 4746usize],
+    state_data: [u16; 8771usize],
+    goto: [u16; 3072usize],
     token_states: [rezel_lr::TokenState; 100usize],
     token_accepts: [rezel_lr::TokenAccept; 175usize],
     token_edges: [rezel_lr::TokenEdge; 713usize],
@@ -35,7 +35,7 @@ static TOKEN_TABLE: rezel_lr::TokenTable = rezel_lr::TokenTable::new(
 fn specialize_0_prefix_70(value: &str) -> Option<rezel_lr::SpecializedToken> {
     match value {
         "False" => {
-            Some(rezel_lr::SpecializedToken::new(83u16, rezel_lr::Specialize::Replace))
+            Some(rezel_lr::SpecializedToken::new(85u16, rezel_lr::Specialize::Replace))
         }
         _ => None,
     }
@@ -44,7 +44,7 @@ fn specialize_0_prefix_70(value: &str) -> Option<rezel_lr::SpecializedToken> {
 fn specialize_0_prefix_78(value: &str) -> Option<rezel_lr::SpecializedToken> {
     match value {
         "None" => {
-            Some(rezel_lr::SpecializedToken::new(82u16, rezel_lr::Specialize::Replace))
+            Some(rezel_lr::SpecializedToken::new(84u16, rezel_lr::Specialize::Replace))
         }
         _ => None,
     }
@@ -53,7 +53,7 @@ fn specialize_0_prefix_78(value: &str) -> Option<rezel_lr::SpecializedToken> {
 fn specialize_0_prefix_84(value: &str) -> Option<rezel_lr::SpecializedToken> {
     match value {
         "True" => {
-            Some(rezel_lr::SpecializedToken::new(83u16, rezel_lr::Specialize::Replace))
+            Some(rezel_lr::SpecializedToken::new(85u16, rezel_lr::Specialize::Replace))
         }
         _ => None,
     }
@@ -65,10 +65,10 @@ fn specialize_0_prefix_97(value: &str) -> Option<rezel_lr::SpecializedToken> {
             Some(rezel_lr::SpecializedToken::new(27u16, rezel_lr::Specialize::Replace))
         }
         "as" => {
-            Some(rezel_lr::SpecializedToken::new(104u16, rezel_lr::Specialize::Replace))
+            Some(rezel_lr::SpecializedToken::new(106u16, rezel_lr::Specialize::Replace))
         }
         "assert" => {
-            Some(rezel_lr::SpecializedToken::new(109u16, rezel_lr::Specialize::Replace))
+            Some(rezel_lr::SpecializedToken::new(111u16, rezel_lr::Specialize::Replace))
         }
         "async" => {
             Some(rezel_lr::SpecializedToken::new(50u16, rezel_lr::Specialize::Replace))
@@ -83,7 +83,7 @@ fn specialize_0_prefix_97(value: &str) -> Option<rezel_lr::SpecializedToken> {
 fn specialize_0_prefix_98(value: &str) -> Option<rezel_lr::SpecializedToken> {
     match value {
         "break" => {
-            Some(rezel_lr::SpecializedToken::new(94u16, rezel_lr::Specialize::Replace))
+            Some(rezel_lr::SpecializedToken::new(96u16, rezel_lr::Specialize::Replace))
         }
         _ => None,
     }
@@ -92,13 +92,13 @@ fn specialize_0_prefix_98(value: &str) -> Option<rezel_lr::SpecializedToken> {
 fn specialize_0_prefix_99(value: &str) -> Option<rezel_lr::SpecializedToken> {
     match value {
         "case" => {
-            Some(rezel_lr::SpecializedToken::new(145u16, rezel_lr::Specialize::Extend))
+            Some(rezel_lr::SpecializedToken::new(147u16, rezel_lr::Specialize::Extend))
         }
         "class" => {
-            Some(rezel_lr::SpecializedToken::new(137u16, rezel_lr::Specialize::Replace))
+            Some(rezel_lr::SpecializedToken::new(139u16, rezel_lr::Specialize::Replace))
         }
         "continue" => {
-            Some(rezel_lr::SpecializedToken::new(96u16, rezel_lr::Specialize::Replace))
+            Some(rezel_lr::SpecializedToken::new(98u16, rezel_lr::Specialize::Replace))
         }
         _ => None,
     }
@@ -107,10 +107,10 @@ fn specialize_0_prefix_99(value: &str) -> Option<rezel_lr::SpecializedToken> {
 fn specialize_0_prefix_100(value: &str) -> Option<rezel_lr::SpecializedToken> {
     match value {
         "def" => {
-            Some(rezel_lr::SpecializedToken::new(132u16, rezel_lr::Specialize::Replace))
+            Some(rezel_lr::SpecializedToken::new(134u16, rezel_lr::Specialize::Replace))
         }
         "del" => {
-            Some(rezel_lr::SpecializedToken::new(90u16, rezel_lr::Specialize::Replace))
+            Some(rezel_lr::SpecializedToken::new(92u16, rezel_lr::Specialize::Replace))
         }
         _ => None,
     }
@@ -119,13 +119,13 @@ fn specialize_0_prefix_100(value: &str) -> Option<rezel_lr::SpecializedToken> {
 fn specialize_0_prefix_101(value: &str) -> Option<rezel_lr::SpecializedToken> {
     match value {
         "elif" => {
-            Some(rezel_lr::SpecializedToken::new(121u16, rezel_lr::Specialize::Replace))
+            Some(rezel_lr::SpecializedToken::new(123u16, rezel_lr::Specialize::Replace))
         }
         "else" => {
             Some(rezel_lr::SpecializedToken::new(35u16, rezel_lr::Specialize::Replace))
         }
         "except" => {
-            Some(rezel_lr::SpecializedToken::new(127u16, rezel_lr::Specialize::Replace))
+            Some(rezel_lr::SpecializedToken::new(129u16, rezel_lr::Specialize::Replace))
         }
         _ => None,
     }
@@ -134,7 +134,7 @@ fn specialize_0_prefix_101(value: &str) -> Option<rezel_lr::SpecializedToken> {
 fn specialize_0_prefix_102(value: &str) -> Option<rezel_lr::SpecializedToken> {
     match value {
         "finally" => {
-            Some(rezel_lr::SpecializedToken::new(128u16, rezel_lr::Specialize::Replace))
+            Some(rezel_lr::SpecializedToken::new(130u16, rezel_lr::Specialize::Replace))
         }
         "for" => {
             Some(rezel_lr::SpecializedToken::new(51u16, rezel_lr::Specialize::Replace))
@@ -149,7 +149,7 @@ fn specialize_0_prefix_102(value: &str) -> Option<rezel_lr::SpecializedToken> {
 fn specialize_0_prefix_103(value: &str) -> Option<rezel_lr::SpecializedToken> {
     match value {
         "global" => {
-            Some(rezel_lr::SpecializedToken::new(106u16, rezel_lr::Specialize::Replace))
+            Some(rezel_lr::SpecializedToken::new(108u16, rezel_lr::Specialize::Replace))
         }
         _ => None,
     }
@@ -161,7 +161,7 @@ fn specialize_0_prefix_105(value: &str) -> Option<rezel_lr::SpecializedToken> {
             Some(rezel_lr::SpecializedToken::new(34u16, rezel_lr::Specialize::Replace))
         }
         "import" => {
-            Some(rezel_lr::SpecializedToken::new(103u16, rezel_lr::Specialize::Replace))
+            Some(rezel_lr::SpecializedToken::new(105u16, rezel_lr::Specialize::Replace))
         }
         "in" => {
             Some(rezel_lr::SpecializedToken::new(29u16, rezel_lr::Specialize::Replace))
@@ -185,7 +185,7 @@ fn specialize_0_prefix_108(value: &str) -> Option<rezel_lr::SpecializedToken> {
 fn specialize_0_prefix_109(value: &str) -> Option<rezel_lr::SpecializedToken> {
     match value {
         "match" => {
-            Some(rezel_lr::SpecializedToken::new(142u16, rezel_lr::Specialize::Extend))
+            Some(rezel_lr::SpecializedToken::new(144u16, rezel_lr::Specialize::Extend))
         }
         _ => None,
     }
@@ -194,7 +194,7 @@ fn specialize_0_prefix_109(value: &str) -> Option<rezel_lr::SpecializedToken> {
 fn specialize_0_prefix_110(value: &str) -> Option<rezel_lr::SpecializedToken> {
     match value {
         "nonlocal" => {
-            Some(rezel_lr::SpecializedToken::new(107u16, rezel_lr::Specialize::Replace))
+            Some(rezel_lr::SpecializedToken::new(109u16, rezel_lr::Specialize::Replace))
         }
         "not" => {
             Some(rezel_lr::SpecializedToken::new(30u16, rezel_lr::Specialize::Replace))
@@ -215,7 +215,7 @@ fn specialize_0_prefix_111(value: &str) -> Option<rezel_lr::SpecializedToken> {
 fn specialize_0_prefix_112(value: &str) -> Option<rezel_lr::SpecializedToken> {
     match value {
         "pass" => {
-            Some(rezel_lr::SpecializedToken::new(92u16, rezel_lr::Specialize::Replace))
+            Some(rezel_lr::SpecializedToken::new(94u16, rezel_lr::Specialize::Replace))
         }
         _ => None,
     }
@@ -224,10 +224,10 @@ fn specialize_0_prefix_112(value: &str) -> Option<rezel_lr::SpecializedToken> {
 fn specialize_0_prefix_114(value: &str) -> Option<rezel_lr::SpecializedToken> {
     match value {
         "raise" => {
-            Some(rezel_lr::SpecializedToken::new(101u16, rezel_lr::Specialize::Replace))
+            Some(rezel_lr::SpecializedToken::new(103u16, rezel_lr::Specialize::Replace))
         }
         "return" => {
-            Some(rezel_lr::SpecializedToken::new(98u16, rezel_lr::Specialize::Replace))
+            Some(rezel_lr::SpecializedToken::new(100u16, rezel_lr::Specialize::Replace))
         }
         _ => None,
     }
@@ -236,10 +236,10 @@ fn specialize_0_prefix_114(value: &str) -> Option<rezel_lr::SpecializedToken> {
 fn specialize_0_prefix_116(value: &str) -> Option<rezel_lr::SpecializedToken> {
     match value {
         "try" => {
-            Some(rezel_lr::SpecializedToken::new(126u16, rezel_lr::Specialize::Replace))
+            Some(rezel_lr::SpecializedToken::new(128u16, rezel_lr::Specialize::Replace))
         }
         "type" => {
-            Some(rezel_lr::SpecializedToken::new(111u16, rezel_lr::Specialize::Extend))
+            Some(rezel_lr::SpecializedToken::new(113u16, rezel_lr::Specialize::Extend))
         }
         _ => None,
     }
@@ -248,10 +248,10 @@ fn specialize_0_prefix_116(value: &str) -> Option<rezel_lr::SpecializedToken> {
 fn specialize_0_prefix_119(value: &str) -> Option<rezel_lr::SpecializedToken> {
     match value {
         "while" => {
-            Some(rezel_lr::SpecializedToken::new(123u16, rezel_lr::Specialize::Replace))
+            Some(rezel_lr::SpecializedToken::new(125u16, rezel_lr::Specialize::Replace))
         }
         "with" => {
-            Some(rezel_lr::SpecializedToken::new(130u16, rezel_lr::Specialize::Replace))
+            Some(rezel_lr::SpecializedToken::new(132u16, rezel_lr::Specialize::Replace))
         }
         _ => None,
     }
@@ -952,7 +952,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             {
                 let mut node = rezel_common::NodeType::new(
                     67u16,
-                    ".",
+                    "Subscript",
                     rezel_common::NodeFlags::default(),
                 );
                 nodes.push(node);
@@ -960,7 +960,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             {
                 let mut node = rezel_common::NodeType::new(
                     68u16,
-                    "PropertyName",
+                    "Slice",
                     rezel_common::NodeFlags::default(),
                 );
                 nodes.push(node);
@@ -968,6 +968,22 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             {
                 let mut node = rezel_common::NodeType::new(
                     69u16,
+                    ".",
+                    rezel_common::NodeFlags::default(),
+                );
+                nodes.push(node);
+            }
+            {
+                let mut node = rezel_common::NodeType::new(
+                    70u16,
+                    "PropertyName",
+                    rezel_common::NodeFlags::default(),
+                );
+                nodes.push(node);
+            }
+            {
+                let mut node = rezel_common::NodeType::new(
+                    71u16,
                     "Number",
                     rezel_common::NodeFlags::default(),
                 );
@@ -980,7 +996,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    70u16,
+                    72u16,
                     "String",
                     rezel_common::NodeFlags::default(),
                 );
@@ -998,7 +1014,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    71u16,
+                    73u16,
                     "FormatString",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1016,7 +1032,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    72u16,
+                    74u16,
                     "FormatReplacement",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1029,24 +1045,8 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    73u16,
-                    "FormatSelfDoc",
-                    rezel_common::NodeFlags::default(),
-                );
-                nodes.push(node);
-            }
-            {
-                let mut node = rezel_common::NodeType::new(
-                    74u16,
-                    "FormatConversion",
-                    rezel_common::NodeFlags::default(),
-                );
-                nodes.push(node);
-            }
-            {
-                let mut node = rezel_common::NodeType::new(
                     75u16,
-                    "FormatSpec",
+                    "FormatSelfDoc",
                     rezel_common::NodeFlags::default(),
                 );
                 nodes.push(node);
@@ -1054,6 +1054,22 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             {
                 let mut node = rezel_common::NodeType::new(
                     76u16,
+                    "FormatConversion",
+                    rezel_common::NodeFlags::default(),
+                );
+                nodes.push(node);
+            }
+            {
+                let mut node = rezel_common::NodeType::new(
+                    77u16,
+                    "FormatSpec",
+                    rezel_common::NodeFlags::default(),
+                );
+                nodes.push(node);
+            }
+            {
+                let mut node = rezel_common::NodeType::new(
+                    78u16,
                     "FormatReplacement",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1066,7 +1082,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    77u16,
+                    79u16,
                     "FormatSelfDoc",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1074,7 +1090,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    78u16,
+                    80u16,
                     "TemplateString",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1092,7 +1108,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    79u16,
+                    81u16,
                     "TemplateInterpolation",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1105,7 +1121,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    80u16,
+                    82u16,
                     "ContinuedString",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1118,7 +1134,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    81u16,
+                    83u16,
                     "Ellipsis",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1131,7 +1147,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    82u16,
+                    84u16,
                     "None",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1144,7 +1160,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    83u16,
+                    85u16,
                     "Boolean",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1157,7 +1173,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    84u16,
+                    86u16,
                     "TypeDef",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1165,7 +1181,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    85u16,
+                    87u16,
                     "AssignOp",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1173,7 +1189,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    86u16,
+                    88u16,
                     "UpdateStatement",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1186,7 +1202,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    87u16,
+                    89u16,
                     "UpdateOp",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1194,7 +1210,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    88u16,
+                    90u16,
                     "ExpressionStatement",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1207,7 +1223,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    89u16,
+                    91u16,
                     "DeleteStatement",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1220,7 +1236,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    90u16,
+                    92u16,
                     "del",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1228,7 +1244,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    91u16,
+                    93u16,
                     "PassStatement",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1241,7 +1257,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    92u16,
+                    94u16,
                     "pass",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1249,7 +1265,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    93u16,
+                    95u16,
                     "BreakStatement",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1262,7 +1278,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    94u16,
+                    96u16,
                     "break",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1270,7 +1286,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    95u16,
+                    97u16,
                     "ContinueStatement",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1283,7 +1299,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    96u16,
+                    98u16,
                     "continue",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1291,7 +1307,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    97u16,
+                    99u16,
                     "ReturnStatement",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1304,7 +1320,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    98u16,
+                    100u16,
                     "return",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1312,7 +1328,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    99u16,
+                    101u16,
                     "YieldStatement",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1325,7 +1341,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    100u16,
+                    102u16,
                     "RaiseStatement",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1338,7 +1354,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    101u16,
+                    103u16,
                     "raise",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1346,7 +1362,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    102u16,
+                    104u16,
                     "ImportStatement",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1359,7 +1375,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    103u16,
+                    105u16,
                     "import",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1367,7 +1383,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    104u16,
+                    106u16,
                     "as",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1375,7 +1391,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    105u16,
+                    107u16,
                     "ScopeStatement",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1388,7 +1404,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    106u16,
+                    108u16,
                     "global",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1396,7 +1412,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    107u16,
+                    109u16,
                     "nonlocal",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1404,7 +1420,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    108u16,
+                    110u16,
                     "AssertStatement",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1417,7 +1433,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    109u16,
+                    111u16,
                     "assert",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1425,7 +1441,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    110u16,
+                    112u16,
                     "TypeDefinition",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1438,7 +1454,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    111u16,
+                    113u16,
                     "type",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1446,7 +1462,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    112u16,
+                    114u16,
                     "TypeParamList",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1454,24 +1470,8 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    113u16,
-                    "TypeParam",
-                    rezel_common::NodeFlags::default(),
-                );
-                nodes.push(node);
-            }
-            {
-                let mut node = rezel_common::NodeType::new(
-                    114u16,
-                    "AssignOp",
-                    rezel_common::NodeFlags::default(),
-                );
-                nodes.push(node);
-            }
-            {
-                let mut node = rezel_common::NodeType::new(
                     115u16,
-                    "AssignOp",
+                    "TypeParam",
                     rezel_common::NodeFlags::default(),
                 );
                 nodes.push(node);
@@ -1487,6 +1487,22 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             {
                 let mut node = rezel_common::NodeType::new(
                     117u16,
+                    "AssignOp",
+                    rezel_common::NodeFlags::default(),
+                );
+                nodes.push(node);
+            }
+            {
+                let mut node = rezel_common::NodeType::new(
+                    118u16,
+                    "AssignOp",
+                    rezel_common::NodeFlags::default(),
+                );
+                nodes.push(node);
+            }
+            {
+                let mut node = rezel_common::NodeType::new(
+                    119u16,
                     "StatementGroup",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1499,7 +1515,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    118u16,
+                    120u16,
                     ";",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1507,7 +1523,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    119u16,
+                    121u16,
                     "IfStatement",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1520,7 +1536,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    120u16,
+                    122u16,
                     "Body",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1528,7 +1544,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    121u16,
+                    123u16,
                     "elif",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1536,7 +1552,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    122u16,
+                    124u16,
                     "WhileStatement",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1549,7 +1565,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    123u16,
+                    125u16,
                     "while",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1557,7 +1573,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    124u16,
+                    126u16,
                     "ForStatement",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1570,7 +1586,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    125u16,
+                    127u16,
                     "TryStatement",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1583,7 +1599,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    126u16,
+                    128u16,
                     "try",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1591,7 +1607,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    127u16,
+                    129u16,
                     "except",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1599,7 +1615,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    128u16,
+                    130u16,
                     "finally",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1607,7 +1623,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    129u16,
+                    131u16,
                     "WithStatement",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1620,7 +1636,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    130u16,
+                    132u16,
                     "with",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1628,7 +1644,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    131u16,
+                    133u16,
                     "FunctionDefinition",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1641,7 +1657,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    132u16,
+                    134u16,
                     "def",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1649,7 +1665,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    133u16,
+                    135u16,
                     "ParamList",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1657,7 +1673,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    134u16,
+                    136u16,
                     "AssignOp",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1665,7 +1681,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    135u16,
+                    137u16,
                     "TypeDef",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1673,7 +1689,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    136u16,
+                    138u16,
                     "ClassDefinition",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1686,7 +1702,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    137u16,
+                    139u16,
                     "class",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1694,7 +1710,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    138u16,
+                    140u16,
                     "DecoratedStatement",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1707,7 +1723,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    139u16,
+                    141u16,
                     "Decorator",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1715,7 +1731,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    140u16,
+                    142u16,
                     "At",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1723,7 +1739,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    141u16,
+                    143u16,
                     "MatchStatement",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1736,7 +1752,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    142u16,
+                    144u16,
                     "match",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1744,7 +1760,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    143u16,
+                    145u16,
                     "MatchBody",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1752,7 +1768,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    144u16,
+                    146u16,
                     "MatchClause",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1760,7 +1776,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    145u16,
+                    147u16,
                     "case",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1768,7 +1784,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    146u16,
+                    148u16,
                     "CapturePattern",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1781,7 +1797,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    147u16,
+                    149u16,
                     "LiteralPattern",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1794,23 +1810,23 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    148u16,
-                    "ArithOp",
-                    rezel_common::NodeFlags::default(),
-                );
-                nodes.push(node);
-            }
-            {
-                let mut node = rezel_common::NodeType::new(
-                    149u16,
-                    "ArithOp",
-                    rezel_common::NodeFlags::default(),
-                );
-                nodes.push(node);
-            }
-            {
-                let mut node = rezel_common::NodeType::new(
                     150u16,
+                    "ArithOp",
+                    rezel_common::NodeFlags::default(),
+                );
+                nodes.push(node);
+            }
+            {
+                let mut node = rezel_common::NodeType::new(
+                    151u16,
+                    "ArithOp",
+                    rezel_common::NodeFlags::default(),
+                );
+                nodes.push(node);
+            }
+            {
+                let mut node = rezel_common::NodeType::new(
+                    152u16,
                     "AsPattern",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1823,7 +1839,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    151u16,
+                    153u16,
                     "OrPattern",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1836,7 +1852,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    152u16,
+                    154u16,
                     "LogicOp",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1844,7 +1860,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    153u16,
+                    155u16,
                     "AttributePattern",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1857,7 +1873,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    154u16,
+                    156u16,
                     "SequencePattern",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1870,7 +1886,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    155u16,
+                    157u16,
                     "MappingPattern",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1883,7 +1899,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    156u16,
+                    158u16,
                     "StarPattern",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1896,7 +1912,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    157u16,
+                    159u16,
                     "ClassPattern",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1909,7 +1925,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    158u16,
+                    160u16,
                     "PatternArgList",
                     rezel_common::NodeFlags::default(),
                 );
@@ -1917,24 +1933,8 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    159u16,
-                    "KeywordPattern",
-                    rezel_common::NodeFlags::default(),
-                );
-                nodes.push(node);
-            }
-            {
-                let mut node = rezel_common::NodeType::new(
-                    160u16,
-                    "KeywordPattern",
-                    rezel_common::NodeFlags::default(),
-                );
-                nodes.push(node);
-            }
-            {
-                let mut node = rezel_common::NodeType::new(
                     161u16,
-                    "Guard",
+                    "KeywordPattern",
                     rezel_common::NodeFlags::default(),
                 );
                 nodes.push(node);
@@ -1942,6 +1942,22 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             {
                 let mut node = rezel_common::NodeType::new(
                     162u16,
+                    "KeywordPattern",
+                    rezel_common::NodeFlags::default(),
+                );
+                nodes.push(node);
+            }
+            {
+                let mut node = rezel_common::NodeType::new(
+                    163u16,
+                    "Guard",
+                    rezel_common::NodeFlags::default(),
+                );
+                nodes.push(node);
+            }
+            {
+                let mut node = rezel_common::NodeType::new(
+                    164u16,
                     "Expression",
                     rezel_common::NodeFlags::TOP,
                 );
@@ -1949,7 +1965,7 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    163u16,
+                    165u16,
                     "Interactive",
                     rezel_common::NodeFlags::TOP,
                 );
@@ -1957,25 +1973,9 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
             }
             {
                 let mut node = rezel_common::NodeType::new(
-                    164u16,
+                    166u16,
                     "FunctionType",
                     rezel_common::NodeFlags::TOP,
-                );
-                nodes.push(node);
-            }
-            {
-                let mut node = rezel_common::NodeType::new(
-                    165u16,
-                    "",
-                    rezel_common::NodeFlags::ANONYMOUS,
-                );
-                nodes.push(node);
-            }
-            {
-                let mut node = rezel_common::NodeType::new(
-                    166u16,
-                    "",
-                    rezel_common::NodeFlags::ANONYMOUS,
                 );
                 nodes.push(node);
             }
@@ -2267,6 +2267,22 @@ fn node_set() -> &'static std::sync::Arc<rezel_common::NodeSet> {
                 );
                 nodes.push(node);
             }
+            {
+                let mut node = rezel_common::NodeType::new(
+                    203u16,
+                    "",
+                    rezel_common::NodeFlags::ANONYMOUS,
+                );
+                nodes.push(node);
+            }
+            {
+                let mut node = rezel_common::NodeType::new(
+                    204u16,
+                    "",
+                    rezel_common::NodeFlags::ANONYMOUS,
+                );
+                nodes.push(node);
+            }
             std::sync::Arc::new(
                 rezel_common::NodeSet::new(nodes)
                     .extend(&[crate::highlighting::python_highlighting()]),
@@ -2293,23 +2309,23 @@ static TOP_RULES: &[rezel_lr::TopRule] = &[
     rezel_lr::TopRule {
         name: "Expression",
         state: 1u16,
-        term: 162u16,
+        term: 164u16,
     },
     rezel_lr::TopRule {
         name: "Interactive",
         state: 2u16,
-        term: 163u16,
+        term: 165u16,
     },
     rezel_lr::TopRule {
         name: "FunctionType",
         state: 3u16,
-        term: 164u16,
+        term: 166u16,
     },
 ];
 static DIALECTS: &[rezel_lr::DialectSpec] = &[];
 static SPECIALIZERS: &[rezel_lr::SpecializerSpec] = &[
     rezel_lr::SpecializerSpec {
-        term: 212u16,
+        term: 214u16,
         get: specialize_0,
     },
 ];
@@ -2381,245 +2397,240 @@ static TERM_NAMES: &[(u16, &str)] = &[
     (64u16, "ArgList"),
     (65u16, "AssignOp-2"),
     (66u16, "MemberExpression"),
-    (67u16, "\".\""),
-    (68u16, "PropertyName"),
-    (69u16, "Number"),
-    (70u16, "String"),
-    (71u16, "FormatString"),
-    (72u16, "FormatReplacement"),
-    (73u16, "FormatSelfDoc"),
-    (74u16, "FormatConversion"),
-    (75u16, "FormatSpec"),
-    (76u16, "nestedFormatReplacement"),
-    (77u16, "FormatSelfDoc-1"),
-    (78u16, "TemplateString"),
-    (79u16, "TemplateInterpolation"),
-    (80u16, "ContinuedString"),
-    (81u16, "\"...\""),
-    (82u16, "identifier/\"None\""),
-    (83u16, "identifier/\"True\""),
-    (84u16, "TypeDef"),
-    (85u16, "AssignOp-3"),
-    (86u16, "UpdateStatement"),
-    (87u16, "UpdateOp"),
-    (88u16, "ExpressionStatement"),
-    (89u16, "DeleteStatement"),
-    (90u16, "identifier/\"del\""),
-    (91u16, "PassStatement"),
-    (92u16, "identifier/\"pass\""),
-    (93u16, "BreakStatement"),
-    (94u16, "identifier/\"break\""),
-    (95u16, "ContinueStatement"),
-    (96u16, "identifier/\"continue\""),
-    (97u16, "ReturnStatement"),
-    (98u16, "identifier/\"return\""),
-    (99u16, "YieldStatement"),
-    (100u16, "RaiseStatement"),
-    (101u16, "identifier/\"raise\""),
-    (102u16, "ImportStatement"),
-    (103u16, "identifier/\"import\""),
-    (104u16, "identifier/\"as\""),
-    (105u16, "ScopeStatement"),
-    (106u16, "identifier/\"global\""),
-    (107u16, "identifier/\"nonlocal\""),
-    (108u16, "AssertStatement"),
-    (109u16, "identifier/\"assert\""),
-    (110u16, "TypeDefinition"),
-    (111u16, "identifier/\"type\""),
-    (112u16, "TypeParamList"),
-    (113u16, "TypeParam"),
-    (114u16, "AssignOp-4"),
-    (115u16, "AssignOp-5"),
-    (116u16, "AssignOp-6"),
-    (117u16, "StatementGroup"),
-    (118u16, "\";\""),
-    (119u16, "IfStatement"),
-    (120u16, "Body"),
-    (121u16, "identifier/\"elif\""),
-    (122u16, "WhileStatement"),
-    (123u16, "identifier/\"while\""),
-    (124u16, "ForStatement"),
-    (125u16, "TryStatement"),
-    (126u16, "identifier/\"try\""),
-    (127u16, "identifier/\"except\""),
-    (128u16, "identifier/\"finally\""),
-    (129u16, "WithStatement"),
-    (130u16, "identifier/\"with\""),
-    (131u16, "FunctionDefinition"),
-    (132u16, "identifier/\"def\""),
-    (133u16, "ParamList"),
-    (134u16, "AssignOp-7"),
-    (135u16, "TypeDef-1"),
-    (136u16, "ClassDefinition"),
-    (137u16, "identifier/\"class\""),
-    (138u16, "DecoratedStatement"),
-    (139u16, "Decorator"),
-    (140u16, "At"),
-    (141u16, "MatchStatement"),
-    (142u16, "identifier/\"match\""),
-    (143u16, "MatchBody"),
-    (144u16, "MatchClause"),
-    (145u16, "identifier/\"case\""),
-    (146u16, "CapturePattern"),
-    (147u16, "LiteralPattern"),
-    (148u16, "ArithOp-4"),
-    (149u16, "ArithOp-5"),
-    (150u16, "AsPattern"),
-    (151u16, "OrPattern"),
-    (152u16, "LogicOp"),
-    (153u16, "AttributePattern"),
-    (154u16, "SequencePattern"),
-    (155u16, "MappingPattern"),
-    (156u16, "StarPattern"),
-    (157u16, "ClassPattern"),
-    (158u16, "PatternArgList"),
-    (159u16, "KeywordPattern"),
-    (160u16, "KeywordPattern-1"),
-    (161u16, "Guard"),
-    (162u16, "@top"),
-    (163u16, "@top"),
+    (67u16, "Subscript"),
+    (68u16, "Slice"),
+    (69u16, "\".\""),
+    (70u16, "PropertyName"),
+    (71u16, "Number"),
+    (72u16, "String"),
+    (73u16, "FormatString"),
+    (74u16, "FormatReplacement"),
+    (75u16, "FormatSelfDoc"),
+    (76u16, "FormatConversion"),
+    (77u16, "FormatSpec"),
+    (78u16, "nestedFormatReplacement"),
+    (79u16, "FormatSelfDoc-1"),
+    (80u16, "TemplateString"),
+    (81u16, "TemplateInterpolation"),
+    (82u16, "ContinuedString"),
+    (83u16, "\"...\""),
+    (84u16, "identifier/\"None\""),
+    (85u16, "identifier/\"True\""),
+    (86u16, "TypeDef"),
+    (87u16, "AssignOp-3"),
+    (88u16, "UpdateStatement"),
+    (89u16, "UpdateOp"),
+    (90u16, "ExpressionStatement"),
+    (91u16, "DeleteStatement"),
+    (92u16, "identifier/\"del\""),
+    (93u16, "PassStatement"),
+    (94u16, "identifier/\"pass\""),
+    (95u16, "BreakStatement"),
+    (96u16, "identifier/\"break\""),
+    (97u16, "ContinueStatement"),
+    (98u16, "identifier/\"continue\""),
+    (99u16, "ReturnStatement"),
+    (100u16, "identifier/\"return\""),
+    (101u16, "YieldStatement"),
+    (102u16, "RaiseStatement"),
+    (103u16, "identifier/\"raise\""),
+    (104u16, "ImportStatement"),
+    (105u16, "identifier/\"import\""),
+    (106u16, "identifier/\"as\""),
+    (107u16, "ScopeStatement"),
+    (108u16, "identifier/\"global\""),
+    (109u16, "identifier/\"nonlocal\""),
+    (110u16, "AssertStatement"),
+    (111u16, "identifier/\"assert\""),
+    (112u16, "TypeDefinition"),
+    (113u16, "identifier/\"type\""),
+    (114u16, "TypeParamList"),
+    (115u16, "TypeParam"),
+    (116u16, "AssignOp-4"),
+    (117u16, "AssignOp-5"),
+    (118u16, "AssignOp-6"),
+    (119u16, "StatementGroup"),
+    (120u16, "\";\""),
+    (121u16, "IfStatement"),
+    (122u16, "Body"),
+    (123u16, "identifier/\"elif\""),
+    (124u16, "WhileStatement"),
+    (125u16, "identifier/\"while\""),
+    (126u16, "ForStatement"),
+    (127u16, "TryStatement"),
+    (128u16, "identifier/\"try\""),
+    (129u16, "identifier/\"except\""),
+    (130u16, "identifier/\"finally\""),
+    (131u16, "WithStatement"),
+    (132u16, "identifier/\"with\""),
+    (133u16, "FunctionDefinition"),
+    (134u16, "identifier/\"def\""),
+    (135u16, "ParamList"),
+    (136u16, "AssignOp-7"),
+    (137u16, "TypeDef-1"),
+    (138u16, "ClassDefinition"),
+    (139u16, "identifier/\"class\""),
+    (140u16, "DecoratedStatement"),
+    (141u16, "Decorator"),
+    (142u16, "At"),
+    (143u16, "MatchStatement"),
+    (144u16, "identifier/\"match\""),
+    (145u16, "MatchBody"),
+    (146u16, "MatchClause"),
+    (147u16, "identifier/\"case\""),
+    (148u16, "CapturePattern"),
+    (149u16, "LiteralPattern"),
+    (150u16, "ArithOp-4"),
+    (151u16, "ArithOp-5"),
+    (152u16, "AsPattern"),
+    (153u16, "OrPattern"),
+    (154u16, "LogicOp"),
+    (155u16, "AttributePattern"),
+    (156u16, "SequencePattern"),
+    (157u16, "MappingPattern"),
+    (158u16, "StarPattern"),
+    (159u16, "ClassPattern"),
+    (160u16, "PatternArgList"),
+    (161u16, "KeywordPattern"),
+    (162u16, "KeywordPattern-1"),
+    (163u16, "Guard"),
     (164u16, "@top"),
-    (165u16, "statement+"),
-    (166u16, "\",\" lambdaParam+"),
-    (167u16, "\",\" test | \"*\" expression+"),
-    (168u16, "\",\" testNamed | \"*\" expression+"),
-    (169u16, "\",\" \"*\"? expression+"),
-    (170u16, "\",\" test \":\" test | \"**\" expression+"),
-    (171u16, "\",\" argument+"),
-    (
-        172u16,
-        "\",\" testNamed | \"*\" expression | testNamed? \":\" testNamed? \":\" testNamed??+",
-    ),
-    (173u16, "stringContent | Escape+"),
-    (174u16, "stringContent | Escape | FormatReplacement+"),
-    (175u16, "\",\" \"*\"? test+"),
-    (176u16, "formatStringSpecChars | nestedFormatReplacement+"),
-    (177u16, "stringContent | Escape | TemplateInterpolation+"),
-    (178u16, "String | FormatString+"),
-    (179u16, "TemplateString+"),
-    (180u16, "\",\" \"*\" expression | test+"),
-    (181u16, "AssignOp YieldExpression | expressions+"),
-    (182u16, "\",\" test+"),
-    (183u16, "\",\" expression+"),
-    (184u16, "\".\" VariableName+"),
-    (185u16, "\",\" importedName+"),
-    (186u16, "\".\" | \"...\"+"),
-    (187u16, "\",\" VariableName+"),
-    (188u16, "\",\" TypeParam+"),
-    (189u16, "\";\" smallStatement?+"),
-    (190u16, "kw<\"elif\"> testNamed? Body+"),
-    (191u16, "regularExceptClause+"),
-    (192u16, "exceptionGroupClause+"),
-    (193u16, "\",\" withItem+"),
-    (194u16, "\",\" param+"),
-    (195u16, "Decorator+"),
-    (196u16, "MatchClause+"),
-    (197u16, "LogicOp pattern+"),
-    (198u16, "\".\" PropertyName+"),
-    (199u16, "\",\" \"**\" pattern | VariableName | LiteralPattern \":\" pattern+"),
-    (200u16, "\",\" pattern | KeywordPattern+"),
-    (201u16, "\",\" pattern+"),
-    (202u16, "\",\" test | \"*\" test | \"**\" test+"),
-    (203u16, "␄"),
-    (204u16, "indent"),
-    (205u16, "dedent"),
-    (206u16, "newline"),
-    (207u16, "blankLineStart"),
-    (208u16, "newlineBracketed"),
-    (209u16, "eof"),
-    (210u16, "stringContent"),
-    (211u16, "stringEnd"),
-    (212u16, "identifier"),
-    (213u16, "%mainskip-1"),
-    (214u16, "space"),
-    (215u16, "blankLine-1"),
-    (216u16, "statement-1"),
-    (217u16, "simpleStatement-1"),
-    (218u16, "smallStatement-1"),
-    (219u16, "commaSep<\"*\" expression | test>-1"),
-    (220u16, "expression-1"),
-    (221u16, "\"|\""),
-    (222u16, "\"^\""),
-    (223u16, "\"&\""),
-    (224u16, "\"<<\""),
-    (225u16, "\">>\""),
-    (226u16, "\"+\""),
-    (227u16, "\"-\""),
-    (228u16, "\"/\""),
-    (229u16, "\"%\""),
-    (230u16, "\"//\""),
-    (231u16, "\"~\""),
-    (232u16, "testNamed-1"),
-    (233u16, "test-1"),
-    (234u16, "testInner-1"),
-    (235u16, "\"=\""),
-    (236u16, "\":=\""),
-    (237u16, "yield-1"),
-    (238u16, "commaSep<test | \"*\" expression>-1"),
-    (239u16, "compFor-1"),
-    (240u16, "commaSep<\"*\"? expression>-1"),
-    (241u16, "compIf-1"),
-    (242u16, "testNoCond-1"),
-    (243u16, "commaSep<testNamed | \"*\" expression>-1"),
-    (244u16, "commaSep<test \":\" test | \"**\" expression>-1"),
-    (245u16, "commaSep<argument>-1"),
-    (246u16, "subscript-1"),
-    (
-        247u16,
-        "commaSep<testNamed | \"*\" expression | testNamed? \":\" testNamed? \":\" testNamed??>-1",
-    ),
-    (248u16, "word"),
-    (249u16, "stringStart"),
-    (250u16, "stringStartD"),
-    (251u16, "stringStartL"),
-    (252u16, "stringStartLD"),
-    (253u16, "stringStartR"),
-    (254u16, "stringStartRD"),
-    (255u16, "stringStartRL"),
-    (256u16, "stringStartRLD"),
-    (257u16, "stringStartF"),
-    (258u16, "stringStartFD"),
-    (259u16, "stringStartFL"),
-    (260u16, "stringStartFLD"),
-    (261u16, "stringStartFR"),
-    (262u16, "stringStartFRD"),
-    (263u16, "stringStartFRL"),
-    (264u16, "stringStartFRLD"),
-    (265u16, "formatReplacement<replacementStart>-1"),
-    (266u16, "commaSep<\"*\"? test>-1"),
-    (267u16, "formatStringSpec-1"),
-    (268u16, "formatStringSpecChars"),
-    (269u16, "formatReplacement<\"{\">-1"),
-    (270u16, "stringStartT"),
-    (271u16, "stringStartTD"),
-    (272u16, "stringStartTL"),
-    (273u16, "stringStartTLD"),
-    (274u16, "stringStartTR"),
-    (275u16, "stringStartTRD"),
-    (276u16, "stringStartTRL"),
-    (277u16, "stringStartTRLD"),
-    (278u16, "commaSep<test>-1"),
-    (279u16, "commaSep<expression>-1"),
-    (280u16, "importList-1"),
-    (281u16, "commaSep<importedName>-1"),
-    (282u16, "importedName-1"),
-    (283u16, "dottedName-1"),
-    (284u16, "importedNames-1"),
-    (285u16, "commaSep<VariableName>-1"),
-    (286u16, "commaSep<TypeParam>-1"),
-    (287u16, "compoundStatement-1"),
-    (288u16, "regularExceptClause-1"),
-    (289u16, "exceptionGroupClause-1"),
-    (290u16, "commaSep<withItem>-1"),
-    (291u16, "withItem-1"),
-    (292u16, "parenthesizedWithItems-1"),
-    (293u16, "commaSep<param>-1"),
-    (294u16, "\"->\""),
-    (295u16, "commaSep<pattern>-1"),
-    (296u16, "pattern-1"),
-    (297u16, "commaSep<\"**\" pattern | VariableName | LiteralPattern \":\" pattern>-1"),
-    (298u16, "commaSep<pattern | KeywordPattern>-1"),
-    (299u16, "commaSep<test | \"*\" test | \"**\" test>-1"),
+    (165u16, "@top"),
+    (166u16, "@top"),
+    (167u16, "statement+"),
+    (168u16, "\",\" lambdaParam+"),
+    (169u16, "\",\" test | \"*\" expression+"),
+    (170u16, "\",\" testNamed | \"*\" expression+"),
+    (171u16, "\",\" \"*\"? expression+"),
+    (172u16, "\",\" test \":\" test | \"**\" expression+"),
+    (173u16, "\",\" argument+"),
+    (174u16, "\",\" testNamed | \"*\" expression | Slice+"),
+    (175u16, "stringContent | Escape+"),
+    (176u16, "stringContent | Escape | FormatReplacement+"),
+    (177u16, "\",\" \"*\"? test+"),
+    (178u16, "formatStringSpecChars | nestedFormatReplacement+"),
+    (179u16, "stringContent | Escape | TemplateInterpolation+"),
+    (180u16, "String | FormatString+"),
+    (181u16, "TemplateString+"),
+    (182u16, "\",\" \"*\" expression | test+"),
+    (183u16, "AssignOp YieldExpression | expressions+"),
+    (184u16, "\",\" test+"),
+    (185u16, "\",\" expression+"),
+    (186u16, "\".\" VariableName+"),
+    (187u16, "\",\" importedName+"),
+    (188u16, "\".\" | \"...\"+"),
+    (189u16, "\",\" VariableName+"),
+    (190u16, "\",\" TypeParam+"),
+    (191u16, "\";\" smallStatement?+"),
+    (192u16, "kw<\"elif\"> testNamed? Body+"),
+    (193u16, "regularExceptClause+"),
+    (194u16, "exceptionGroupClause+"),
+    (195u16, "\",\" withItem+"),
+    (196u16, "\",\" param+"),
+    (197u16, "Decorator+"),
+    (198u16, "MatchClause+"),
+    (199u16, "LogicOp pattern+"),
+    (200u16, "\".\" PropertyName+"),
+    (201u16, "\",\" \"**\" pattern | VariableName | LiteralPattern \":\" pattern+"),
+    (202u16, "\",\" pattern | KeywordPattern+"),
+    (203u16, "\",\" pattern+"),
+    (204u16, "\",\" test | \"*\" test | \"**\" test+"),
+    (205u16, "␄"),
+    (206u16, "indent"),
+    (207u16, "dedent"),
+    (208u16, "newline"),
+    (209u16, "blankLineStart"),
+    (210u16, "newlineBracketed"),
+    (211u16, "eof"),
+    (212u16, "stringContent"),
+    (213u16, "stringEnd"),
+    (214u16, "identifier"),
+    (215u16, "%mainskip-1"),
+    (216u16, "space"),
+    (217u16, "blankLine-1"),
+    (218u16, "statement-1"),
+    (219u16, "simpleStatement-1"),
+    (220u16, "smallStatement-1"),
+    (221u16, "commaSep<\"*\" expression | test>-1"),
+    (222u16, "expression-1"),
+    (223u16, "\"|\""),
+    (224u16, "\"^\""),
+    (225u16, "\"&\""),
+    (226u16, "\"<<\""),
+    (227u16, "\">>\""),
+    (228u16, "\"+\""),
+    (229u16, "\"-\""),
+    (230u16, "\"/\""),
+    (231u16, "\"%\""),
+    (232u16, "\"//\""),
+    (233u16, "\"~\""),
+    (234u16, "testNamed-1"),
+    (235u16, "test-1"),
+    (236u16, "testInner-1"),
+    (237u16, "\"=\""),
+    (238u16, "\":=\""),
+    (239u16, "yield-1"),
+    (240u16, "commaSep<test | \"*\" expression>-1"),
+    (241u16, "compFor-1"),
+    (242u16, "commaSep<\"*\"? expression>-1"),
+    (243u16, "compIf-1"),
+    (244u16, "testNoCond-1"),
+    (245u16, "commaSep<testNamed | \"*\" expression>-1"),
+    (246u16, "commaSep<test \":\" test | \"**\" expression>-1"),
+    (247u16, "commaSep<argument>-1"),
+    (248u16, "commaSep<testNamed | \"*\" expression | Slice>-1"),
+    (249u16, "word"),
+    (250u16, "stringStart"),
+    (251u16, "stringStartD"),
+    (252u16, "stringStartL"),
+    (253u16, "stringStartLD"),
+    (254u16, "stringStartR"),
+    (255u16, "stringStartRD"),
+    (256u16, "stringStartRL"),
+    (257u16, "stringStartRLD"),
+    (258u16, "stringStartF"),
+    (259u16, "stringStartFD"),
+    (260u16, "stringStartFL"),
+    (261u16, "stringStartFLD"),
+    (262u16, "stringStartFR"),
+    (263u16, "stringStartFRD"),
+    (264u16, "stringStartFRL"),
+    (265u16, "stringStartFRLD"),
+    (266u16, "formatReplacement<replacementStart>-1"),
+    (267u16, "commaSep<\"*\"? test>-1"),
+    (268u16, "formatStringSpec-1"),
+    (269u16, "formatStringSpecChars"),
+    (270u16, "formatReplacement<\"{\">-1"),
+    (271u16, "stringStartT"),
+    (272u16, "stringStartTD"),
+    (273u16, "stringStartTL"),
+    (274u16, "stringStartTLD"),
+    (275u16, "stringStartTR"),
+    (276u16, "stringStartTRD"),
+    (277u16, "stringStartTRL"),
+    (278u16, "stringStartTRLD"),
+    (279u16, "commaSep<test>-1"),
+    (280u16, "commaSep<expression>-1"),
+    (281u16, "importList-1"),
+    (282u16, "commaSep<importedName>-1"),
+    (283u16, "importedName-1"),
+    (284u16, "dottedName-1"),
+    (285u16, "importedNames-1"),
+    (286u16, "commaSep<VariableName>-1"),
+    (287u16, "commaSep<TypeParam>-1"),
+    (288u16, "compoundStatement-1"),
+    (289u16, "regularExceptClause-1"),
+    (290u16, "exceptionGroupClause-1"),
+    (291u16, "commaSep<withItem>-1"),
+    (292u16, "withItem-1"),
+    (293u16, "parenthesizedWithItems-1"),
+    (294u16, "commaSep<param>-1"),
+    (295u16, "\"->\""),
+    (296u16, "commaSep<pattern>-1"),
+    (297u16, "pattern-1"),
+    (298u16, "commaSep<\"**\" pattern | VariableName | LiteralPattern \":\" pattern>-1"),
+    (299u16, "commaSep<pattern | KeywordPattern>-1"),
+    (300u16, "commaSep<test | \"*\" test | \"**\" test>-1"),
 ];
 pub static LANGUAGE: rezel_lr::Language = rezel_lr::Language {
     states: &TABLES.states,
@@ -2628,9 +2639,9 @@ pub static LANGUAGE: rezel_lr::Language = rezel_lr::Language {
     token_table: &TOKEN_TABLE,
     tokenizers: TOKENIZERS,
     top_rules: TOP_RULES,
-    max_term: 299u16,
-    min_repeat_term: 165u16,
-    token_precedence: 8879usize,
+    max_term: 300u16,
+    min_repeat_term: 167u16,
+    token_precedence: 8746usize,
     node_set,
     context: Some(&crate::tokens::TRACK_INDENT),
     dialects: DIALECTS,

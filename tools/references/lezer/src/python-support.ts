@@ -70,7 +70,7 @@ export function buildPythonParser(options: BuildOptions): ReturnType<typeof buil
 					"ParamList",
 					"ArrayExpression",
 					"ArrayComprehensionExpression",
-					"subscript",
+					"Subscript",
 					"SetExpression",
 					"SetComprehensionExpression",
 					"FormatString",

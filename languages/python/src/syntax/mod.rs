@@ -28,14 +28,16 @@ pub(crate) use validate::validate_syntax;
 
 use rezel_common::{SyntaxNode, TextRange, TextSize, TypedNode};
 
+use crate::typed::PythonSlice as PythonSliceNode;
 use crate::{
     PythonArrayComprehensionExpression, PythonAssignStatement, PythonBody,
     PythonComprehensionExpression, PythonDictionaryComprehensionExpression, PythonExpressionNode,
     PythonExpressionStatement, PythonForStatement, PythonIfStatement, PythonImportStatement,
     PythonMatchBody, PythonMatchClause, PythonMemberExpression, PythonParamList,
     PythonPropertyName, PythonReturnStatement, PythonScopeStatement,
-    PythonSetComprehensionExpression, PythonStatementNode, PythonTryStatement, PythonTypeDef,
-    PythonVariableName, PythonWhileStatement, PythonYieldExpression, PythonYieldStatement,
+    PythonSetComprehensionExpression, PythonStatementNode, PythonSubscript, PythonTryStatement,
+    PythonTypeDef, PythonVariableName, PythonWhileStatement, PythonYieldExpression,
+    PythonYieldStatement,
 };
 
 /// A direct expression item, with unpacking preserved independently of the
@@ -719,7 +721,7 @@ impl PythonReturnStatement {
 }
 
 impl PythonMemberExpression {
-    /// Interpret the flattened Lezer member production as one stable access.
+    /// Interpret the final attribute or subscript of a member expression.
     ///
     /// # Errors
     ///
@@ -982,35 +984,24 @@ fn member_access(
     let base = node
         .base()
         .ok_or(PythonCstInvariantError::new("a member base expression"))?;
-    let children = node.syntax().children().collect::<Vec<_>>();
-    let base_index = children
-        .iter()
-        .position(|child| {
-            child.from() == base.syntax().from()
-                && child.to() == base.syntax().to()
-                && PythonExpressionNode::downcast_from(child.clone()).is_ok()
-        })
-        .ok_or(PythonCstInvariantError::new(
-            "the typed member base in its CST",
-        ))?;
-    let suffix = &children[base_index + 1..];
-    let property = suffix
-        .iter()
-        .find_map(|child| PythonPropertyName::downcast_from(child.clone()).ok());
-    let suffix = if let Some(property) = property {
-        if !suffix.iter().any(|child| child.name().as_ref() == ".") {
+    let suffix = if let Some(subscript) = node.subscript() {
+        PythonMemberSuffix::Subscript(subscript_list(&subscript)?)
+    } else {
+        let property = node
+            .property_name()
+            .ok_or(PythonCstInvariantError::new("a member name or subscript"))?;
+        if node.dot_token().is_none() {
             return Err(PythonCstInvariantError::new(
                 "a dot before an attribute name",
             ));
         }
         PythonMemberSuffix::Attribute(property)
-    } else {
-        PythonMemberSuffix::Subscript(subscript_list(suffix)?)
     };
     Ok(PythonMemberAccess { base, suffix })
 }
 
-fn subscript_list(children: &[SyntaxNode]) -> Result<PythonSubscriptList, PythonCstInvariantError> {
+fn subscript_list(node: &PythonSubscript) -> Result<PythonSubscriptList, PythonCstInvariantError> {
+    let children = node.syntax().children().collect::<Vec<_>>();
     let Some(open) = children
         .iter()
         .position(|child| child.name().as_ref() == "[")
@@ -1053,31 +1044,33 @@ fn subscript_list(children: &[SyntaxNode]) -> Result<PythonSubscriptList, Python
 }
 
 fn subscript_item(children: &[SyntaxNode]) -> Result<PythonSubscriptItem, PythonCstInvariantError> {
-    let colon_count = children
+    if let Some(slice) = children
         .iter()
-        .filter(|child| child.name().as_ref() == ":")
-        .count();
-    if colon_count == 0 {
-        let expressions = collect_group(children.iter().cloned())?;
-        let [expression] = expressions.as_slice() else {
-            return Err(PythonCstInvariantError::new("one expression in an index"));
-        };
-        return Ok(PythonSubscriptItem::Index(expression.clone()));
+        .find_map(|child| PythonSliceNode::downcast_from(child.clone()).ok())
+    {
+        return slice_bounds(&slice).map(PythonSubscriptItem::Slice);
     }
-    if colon_count > 2 {
-        return Err(PythonCstInvariantError::new(
-            "at most two colons in a slice",
-        ));
-    }
+    let expressions = collect_group(children.iter().cloned())?;
+    let [expression] = expressions.as_slice() else {
+        return Err(PythonCstInvariantError::new("one expression in an index"));
+    };
+    Ok(PythonSubscriptItem::Index(expression.clone()))
+}
 
+fn slice_bounds(node: &PythonSliceNode) -> Result<PythonSlice, PythonCstInvariantError> {
     let mut slots: [Option<PythonExpressionNode>; 3] = [None, None, None];
     let mut slot = 0;
-    for child in children {
+    for child in node.syntax().children() {
         if child.name().as_ref() == ":" {
             slot += 1;
+            if slot == slots.len() {
+                return Err(PythonCstInvariantError::new(
+                    "at most two colons in a slice",
+                ));
+            }
             continue;
         }
-        let Ok(expression) = PythonExpressionNode::downcast_from(child.clone()) else {
+        let Ok(expression) = PythonExpressionNode::downcast_from(child) else {
             continue;
         };
         if slots[slot].replace(expression).is_some() {
@@ -1086,19 +1079,16 @@ fn subscript_item(children: &[SyntaxNode]) -> Result<PythonSubscriptItem, Python
             ));
         }
     }
-    let first = children
-        .first()
-        .ok_or(PythonCstInvariantError::new("a slice"))?;
-    let last = children
-        .last()
-        .ok_or(PythonCstInvariantError::new("a slice"))?;
+    if slot == 0 {
+        return Err(PythonCstInvariantError::new("a colon in a slice"));
+    }
     let [lower, upper, step] = slots;
-    Ok(PythonSubscriptItem::Slice(PythonSlice {
+    Ok(PythonSlice {
         lower,
         upper,
         step,
-        range: TextRange::new(first.from(), last.to()),
-    }))
+        range: node.syntax().range(),
+    })
 }
 
 fn parameters(

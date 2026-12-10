@@ -3,7 +3,7 @@
 	"reference": {
 		"grammar": {
 			"path": "languages/python/src/python.grammar",
-			"sha256": "c9aa267d11032ded0c086a37456982a4318f8817a1d9486dea8e23b9a9274079"
+			"sha256": "ba144e4bc19062b4448f9e8ff9bf0f0c058a200205ca71ddc0078eaf36cf5c5d"
 		}
 	},
 	"coordinates": "raw-utf8-bytes",
@@ -1539,6 +1539,142 @@
 			}
 		},
 		{
+			"id": "subscript-and-slice-nodes",
+			"top": "Expression",
+			"tree": {
+				"name": "Expression",
+				"from": 0,
+				"to": 43,
+				"children": [
+					{
+						"name": "MemberExpression",
+						"from": 0,
+						"to": 43,
+						"children": [
+							{
+								"name": "VariableName",
+								"from": 0,
+								"to": 4
+							},
+							{
+								"name": "Subscript",
+								"from": 4,
+								"to": 43,
+								"children": [
+									{
+										"name": "[",
+										"from": 4,
+										"to": 5
+									},
+									{
+										"name": "Slice",
+										"from": 10,
+										"to": 19,
+										"children": [
+											{
+												"name": ":",
+												"from": 10,
+												"to": 11
+											},
+											{
+												"name": "VariableName",
+												"from": 11,
+												"to": 14
+											},
+											{
+												"name": ":",
+												"from": 14,
+												"to": 15
+											},
+											{
+												"name": "VariableName",
+												"from": 15,
+												"to": 19
+											}
+										]
+									},
+									{
+										"name": ",",
+										"from": 19,
+										"to": 20
+									},
+									{
+										"name": "Number",
+										"from": 21,
+										"to": 22
+									},
+									{
+										"name": ",",
+										"from": 22,
+										"to": 23
+									},
+									{
+										"name": "Slice",
+										"from": 24,
+										"to": 30,
+										"children": [
+											{
+												"name": "VariableName",
+												"from": 24,
+												"to": 29
+											},
+											{
+												"name": ":",
+												"from": 29,
+												"to": 30
+											}
+										]
+									},
+									{
+										"name": ",",
+										"from": 30,
+										"to": 31
+									},
+									{
+										"name": "*",
+										"from": 32,
+										"to": 33
+									},
+									{
+										"name": "VariableName",
+										"from": 33,
+										"to": 37
+									},
+									{
+										"name": ",",
+										"from": 37,
+										"to": 38
+									},
+									{
+										"name": "Slice",
+										"from": 39,
+										"to": 41,
+										"children": [
+											{
+												"name": ":",
+												"from": 39,
+												"to": 40
+											},
+											{
+												"name": ":",
+												"from": 40,
+												"to": 41
+											}
+										]
+									},
+									{
+										"name": "]",
+										"from": 42,
+										"to": 43
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
 			"id": "call-and-dictionary-items",
 			"top": "Expression",
 			"tree": {
@@ -2102,29 +2238,36 @@
 								"to": 12
 							},
 							{
-								"name": "[",
+								"name": "Subscript",
 								"from": 12,
-								"to": 13
-							},
-							{
-								"name": "VariableName",
-								"from": 13,
-								"to": 16
-							},
-							{
-								"name": ",",
-								"from": 16,
-								"to": 17
-							},
-							{
-								"name": "Ellipsis",
-								"from": 18,
-								"to": 21
-							},
-							{
-								"name": "]",
-								"from": 21,
-								"to": 22
+								"to": 22,
+								"children": [
+									{
+										"name": "[",
+										"from": 12,
+										"to": 13
+									},
+									{
+										"name": "VariableName",
+										"from": 13,
+										"to": 16
+									},
+									{
+										"name": ",",
+										"from": 16,
+										"to": 17
+									},
+									{
+										"name": "Ellipsis",
+										"from": 18,
+										"to": 21
+									},
+									{
+										"name": "]",
+										"from": 21,
+										"to": 22
+									}
+								]
 							}
 						]
 					},
@@ -2149,29 +2292,36 @@
 								"to": 30
 							},
 							{
-								"name": "[",
+								"name": "Subscript",
 								"from": 30,
-								"to": 31
-							},
-							{
-								"name": "VariableName",
-								"from": 31,
-								"to": 34
-							},
-							{
-								"name": ",",
-								"from": 34,
-								"to": 35
-							},
-							{
-								"name": "VariableName",
-								"from": 36,
-								"to": 42
-							},
-							{
-								"name": "]",
-								"from": 42,
-								"to": 43
+								"to": 43,
+								"children": [
+									{
+										"name": "[",
+										"from": 30,
+										"to": 31
+									},
+									{
+										"name": "VariableName",
+										"from": 31,
+										"to": 34
+									},
+									{
+										"name": ",",
+										"from": 34,
+										"to": 35
+									},
+									{
+										"name": "VariableName",
+										"from": 36,
+										"to": 42
+									},
+									{
+										"name": "]",
+										"from": 42,
+										"to": 43
+									}
+								]
 							}
 						]
 					},

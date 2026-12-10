@@ -53,7 +53,8 @@ assert_eq!(module.statements().count(), 1);
 ```
 
 The typed API is a CST view. It retains concrete syntax and ranges without
-constructing an owned Python object model.
+constructing an owned Python object model. Member expressions expose a
+`PythonSubscript` for bracketed access, with `PythonSlice` children for slices.
 
 ## Owned AST
 

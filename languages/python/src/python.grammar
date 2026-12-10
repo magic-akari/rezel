@@ -236,11 +236,13 @@ expression[@isGroup=ExpressionNode] {
 
 CallExpression { expression !trail ArgList }
 
-MemberExpression { expression !trail (subscript | "." PropertyName) }
+MemberExpression { expression !trail (Subscript | "." PropertyName) }
 
-subscript[@export] {
-  "[" commaSep<testNamed | "*" expression | testNamed? ":" testNamed? (":" testNamed?)?> "]"
+Subscript {
+  "[" commaSep<testNamed | "*" expression | Slice> "]"
 }
+
+Slice { testNamed? ":" testNamed? (":" testNamed?)? }
 
 ParenthesizedExpression {
   ~withItems

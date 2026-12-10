@@ -52,6 +52,11 @@
 			"source": "{name: value for name, value in entries}"
 		},
 		{
+			"id": "subscript-and-slice-nodes",
+			"top": "Expression",
+			"source": "grid[\n    :end:step, 0, start:, *axes, ::\n]"
+		},
+		{
 			"id": "call-and-dictionary-items",
 			"top": "Expression",
 			"source": "call(value for first, second in entries) if flag else {\"key\": value, **mapping}"

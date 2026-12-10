@@ -3,10 +3,10 @@
 ## @lezer/python
 
 The parser grammar, external token behavior, and syntactic highlighting rules
-are derived from `@lezer/python` 1.1.19 at commit
-`254ca14c73b3a3db9b6475d33b0c233090b0bb11`.
+are derived from `@lezer/python` 1.1.21 at commit
+`8ee9dfd5056823c4f7b43ecf3499bf132474610f`.
 
-Source: <https://github.com/lezer-parser/python>
+Source: <https://code.haverbeke.berlin/lezer/python>
 
 ```text
 MIT License

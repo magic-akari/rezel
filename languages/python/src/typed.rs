@@ -57,6 +57,8 @@ pub enum PythonKind {
     CallExpression,
     ArgList,
     MemberExpression,
+    Subscript,
+    Slice,
     Dot,
     PropertyName,
     Number,
@@ -175,8 +177,8 @@ impl rezel_common::SyntaxLanguage for PythonLanguage {
             13u16 => PythonKind::ArithOp,
             15u16 => PythonKind::ArithOp,
             18u16 => PythonKind::ArithOp,
-            148u16 => PythonKind::ArithOp,
-            149u16 => PythonKind::ArithOp,
+            150u16 => PythonKind::ArithOp,
+            151u16 => PythonKind::ArithOp,
             14u16 => PythonKind::AtToken,
             16u16 => PythonKind::DoubleStar,
             17u16 => PythonKind::UnaryExpression,
@@ -199,16 +201,16 @@ impl rezel_common::SyntaxLanguage for PythonLanguage {
             52u16 => PythonKind::LambdaExpression,
             37u16 => PythonKind::LambdaKeyword,
             38u16 => PythonKind::ParamList,
-            133u16 => PythonKind::ParamList,
+            135u16 => PythonKind::ParamList,
             39u16 => PythonKind::VariableName,
             40u16 => PythonKind::AssignOp,
             44u16 => PythonKind::AssignOp,
             65u16 => PythonKind::AssignOp,
-            85u16 => PythonKind::AssignOp,
-            114u16 => PythonKind::AssignOp,
-            115u16 => PythonKind::AssignOp,
+            87u16 => PythonKind::AssignOp,
             116u16 => PythonKind::AssignOp,
-            134u16 => PythonKind::AssignOp,
+            117u16 => PythonKind::AssignOp,
+            118u16 => PythonKind::AssignOp,
+            136u16 => PythonKind::AssignOp,
             41u16 => PythonKind::Comma,
             42u16 => PythonKind::Colon,
             43u16 => PythonKind::NamedExpression,
@@ -231,96 +233,98 @@ impl rezel_common::SyntaxLanguage for PythonLanguage {
             63u16 => PythonKind::CallExpression,
             64u16 => PythonKind::ArgList,
             66u16 => PythonKind::MemberExpression,
-            67u16 => PythonKind::Dot,
-            68u16 => PythonKind::PropertyName,
-            69u16 => PythonKind::Number,
-            70u16 => PythonKind::String,
-            71u16 => PythonKind::FormatString,
-            72u16 => PythonKind::FormatReplacement,
-            76u16 => PythonKind::FormatReplacement,
-            73u16 => PythonKind::FormatSelfDoc,
-            77u16 => PythonKind::FormatSelfDoc,
-            74u16 => PythonKind::FormatConversion,
-            75u16 => PythonKind::FormatSpec,
-            78u16 => PythonKind::TemplateString,
-            79u16 => PythonKind::TemplateInterpolation,
-            80u16 => PythonKind::ContinuedString,
-            81u16 => PythonKind::Ellipsis,
-            82u16 => PythonKind::NoneKeyword,
-            83u16 => PythonKind::Boolean,
-            84u16 => PythonKind::TypeDef,
-            135u16 => PythonKind::TypeDef,
-            86u16 => PythonKind::UpdateStatement,
-            87u16 => PythonKind::UpdateOp,
-            88u16 => PythonKind::ExpressionStatement,
-            89u16 => PythonKind::DeleteStatement,
-            90u16 => PythonKind::DelKeyword,
-            91u16 => PythonKind::PassStatement,
-            92u16 => PythonKind::PassKeyword,
-            93u16 => PythonKind::BreakStatement,
-            94u16 => PythonKind::BreakKeyword,
-            95u16 => PythonKind::ContinueStatement,
-            96u16 => PythonKind::ContinueKeyword,
-            97u16 => PythonKind::ReturnStatement,
-            98u16 => PythonKind::ReturnKeyword,
-            99u16 => PythonKind::YieldStatement,
-            100u16 => PythonKind::RaiseStatement,
-            101u16 => PythonKind::RaiseKeyword,
-            102u16 => PythonKind::ImportStatement,
-            103u16 => PythonKind::ImportKeyword,
-            104u16 => PythonKind::AsKeyword,
-            105u16 => PythonKind::ScopeStatement,
-            106u16 => PythonKind::GlobalKeyword,
-            107u16 => PythonKind::NonlocalKeyword,
-            108u16 => PythonKind::AssertStatement,
-            109u16 => PythonKind::AssertKeyword,
-            110u16 => PythonKind::TypeDefinition,
-            111u16 => PythonKind::TypeKeyword,
-            112u16 => PythonKind::TypeParamList,
-            113u16 => PythonKind::TypeParam,
-            117u16 => PythonKind::StatementGroup,
-            118u16 => PythonKind::Semicolon,
-            119u16 => PythonKind::IfStatement,
-            120u16 => PythonKind::Body,
-            121u16 => PythonKind::ElifKeyword,
-            122u16 => PythonKind::WhileStatement,
-            123u16 => PythonKind::WhileKeyword,
-            124u16 => PythonKind::ForStatement,
-            125u16 => PythonKind::TryStatement,
-            126u16 => PythonKind::TryKeyword,
-            127u16 => PythonKind::ExceptKeyword,
-            128u16 => PythonKind::FinallyKeyword,
-            129u16 => PythonKind::WithStatement,
-            130u16 => PythonKind::WithKeyword,
-            131u16 => PythonKind::FunctionDefinition,
-            132u16 => PythonKind::DefKeyword,
-            136u16 => PythonKind::ClassDefinition,
-            137u16 => PythonKind::ClassKeyword,
-            138u16 => PythonKind::DecoratedStatement,
-            139u16 => PythonKind::Decorator,
-            140u16 => PythonKind::At,
-            141u16 => PythonKind::MatchStatement,
-            142u16 => PythonKind::MatchKeyword,
-            143u16 => PythonKind::MatchBody,
-            144u16 => PythonKind::MatchClause,
-            145u16 => PythonKind::CaseKeyword,
-            146u16 => PythonKind::CapturePattern,
-            147u16 => PythonKind::LiteralPattern,
-            150u16 => PythonKind::AsPattern,
-            151u16 => PythonKind::OrPattern,
-            152u16 => PythonKind::LogicOp,
-            153u16 => PythonKind::AttributePattern,
-            154u16 => PythonKind::SequencePattern,
-            155u16 => PythonKind::MappingPattern,
-            156u16 => PythonKind::StarPattern,
-            157u16 => PythonKind::ClassPattern,
-            158u16 => PythonKind::PatternArgList,
-            159u16 => PythonKind::KeywordPattern,
-            160u16 => PythonKind::KeywordPattern,
-            161u16 => PythonKind::Guard,
-            162u16 => PythonKind::Expression,
-            163u16 => PythonKind::Interactive,
-            164u16 => PythonKind::FunctionType,
+            67u16 => PythonKind::Subscript,
+            68u16 => PythonKind::Slice,
+            69u16 => PythonKind::Dot,
+            70u16 => PythonKind::PropertyName,
+            71u16 => PythonKind::Number,
+            72u16 => PythonKind::String,
+            73u16 => PythonKind::FormatString,
+            74u16 => PythonKind::FormatReplacement,
+            78u16 => PythonKind::FormatReplacement,
+            75u16 => PythonKind::FormatSelfDoc,
+            79u16 => PythonKind::FormatSelfDoc,
+            76u16 => PythonKind::FormatConversion,
+            77u16 => PythonKind::FormatSpec,
+            80u16 => PythonKind::TemplateString,
+            81u16 => PythonKind::TemplateInterpolation,
+            82u16 => PythonKind::ContinuedString,
+            83u16 => PythonKind::Ellipsis,
+            84u16 => PythonKind::NoneKeyword,
+            85u16 => PythonKind::Boolean,
+            86u16 => PythonKind::TypeDef,
+            137u16 => PythonKind::TypeDef,
+            88u16 => PythonKind::UpdateStatement,
+            89u16 => PythonKind::UpdateOp,
+            90u16 => PythonKind::ExpressionStatement,
+            91u16 => PythonKind::DeleteStatement,
+            92u16 => PythonKind::DelKeyword,
+            93u16 => PythonKind::PassStatement,
+            94u16 => PythonKind::PassKeyword,
+            95u16 => PythonKind::BreakStatement,
+            96u16 => PythonKind::BreakKeyword,
+            97u16 => PythonKind::ContinueStatement,
+            98u16 => PythonKind::ContinueKeyword,
+            99u16 => PythonKind::ReturnStatement,
+            100u16 => PythonKind::ReturnKeyword,
+            101u16 => PythonKind::YieldStatement,
+            102u16 => PythonKind::RaiseStatement,
+            103u16 => PythonKind::RaiseKeyword,
+            104u16 => PythonKind::ImportStatement,
+            105u16 => PythonKind::ImportKeyword,
+            106u16 => PythonKind::AsKeyword,
+            107u16 => PythonKind::ScopeStatement,
+            108u16 => PythonKind::GlobalKeyword,
+            109u16 => PythonKind::NonlocalKeyword,
+            110u16 => PythonKind::AssertStatement,
+            111u16 => PythonKind::AssertKeyword,
+            112u16 => PythonKind::TypeDefinition,
+            113u16 => PythonKind::TypeKeyword,
+            114u16 => PythonKind::TypeParamList,
+            115u16 => PythonKind::TypeParam,
+            119u16 => PythonKind::StatementGroup,
+            120u16 => PythonKind::Semicolon,
+            121u16 => PythonKind::IfStatement,
+            122u16 => PythonKind::Body,
+            123u16 => PythonKind::ElifKeyword,
+            124u16 => PythonKind::WhileStatement,
+            125u16 => PythonKind::WhileKeyword,
+            126u16 => PythonKind::ForStatement,
+            127u16 => PythonKind::TryStatement,
+            128u16 => PythonKind::TryKeyword,
+            129u16 => PythonKind::ExceptKeyword,
+            130u16 => PythonKind::FinallyKeyword,
+            131u16 => PythonKind::WithStatement,
+            132u16 => PythonKind::WithKeyword,
+            133u16 => PythonKind::FunctionDefinition,
+            134u16 => PythonKind::DefKeyword,
+            138u16 => PythonKind::ClassDefinition,
+            139u16 => PythonKind::ClassKeyword,
+            140u16 => PythonKind::DecoratedStatement,
+            141u16 => PythonKind::Decorator,
+            142u16 => PythonKind::At,
+            143u16 => PythonKind::MatchStatement,
+            144u16 => PythonKind::MatchKeyword,
+            145u16 => PythonKind::MatchBody,
+            146u16 => PythonKind::MatchClause,
+            147u16 => PythonKind::CaseKeyword,
+            148u16 => PythonKind::CapturePattern,
+            149u16 => PythonKind::LiteralPattern,
+            152u16 => PythonKind::AsPattern,
+            153u16 => PythonKind::OrPattern,
+            154u16 => PythonKind::LogicOp,
+            155u16 => PythonKind::AttributePattern,
+            156u16 => PythonKind::SequencePattern,
+            157u16 => PythonKind::MappingPattern,
+            158u16 => PythonKind::StarPattern,
+            159u16 => PythonKind::ClassPattern,
+            160u16 => PythonKind::PatternArgList,
+            161u16 => PythonKind::KeywordPattern,
+            162u16 => PythonKind::KeywordPattern,
+            163u16 => PythonKind::Guard,
+            164u16 => PythonKind::Expression,
+            165u16 => PythonKind::Interactive,
+            166u16 => PythonKind::FunctionType,
             _ => return None,
         };
         Some(kind)
@@ -1158,6 +1162,30 @@ impl rezel_common::TypedNode for PythonSetComprehensionExpression {
     }
 }
 impl PythonSetComprehensionExpression {}
+#[derive(Clone, Debug)]
+pub struct PythonSlice {
+    syntax: rezel_common::SyntaxNode,
+}
+impl rezel_common::TypedNode for PythonSlice {
+    type Language = PythonLanguage;
+    fn downcast_from(
+        node: rezel_common::SyntaxNode,
+    ) -> Result<Self, rezel_common::SyntaxNode> {
+        let kind = <PythonLanguage as rezel_common::SyntaxLanguage>::kind(&node);
+        if kind == Some(PythonKind::Slice) {
+            Ok(Self { syntax: node })
+        } else {
+            Err(node)
+        }
+    }
+    fn syntax(&self) -> &rezel_common::SyntaxNode {
+        &self.syntax
+    }
+    fn into_syntax(self) -> rezel_common::SyntaxNode {
+        self.syntax
+    }
+}
+impl PythonSlice {}
 #[derive(Clone, Debug)]
 pub struct PythonString {
     syntax: rezel_common::SyntaxNode,
@@ -4210,6 +4238,63 @@ impl PythonMemberExpression {
                     .ok()
             })
             .nth(0)
+    }
+    #[must_use]
+    pub fn dot_token(&self) -> Option<rezel_common::SyntaxNode> {
+        self.syntax
+            .children()
+            .filter(|node| {
+                <PythonLanguage as rezel_common::SyntaxLanguage>::kind(node)
+                    == Some(PythonKind::Dot)
+            })
+            .nth(0)
+    }
+    #[must_use]
+    pub fn property_name(&self) -> Option<PythonPropertyName> {
+        self.syntax
+            .children()
+            .filter_map(|node| {
+                <PythonPropertyName as rezel_common::TypedNode>::downcast_from(node).ok()
+            })
+            .nth(0)
+    }
+    #[must_use]
+    pub fn subscript(&self) -> Option<PythonSubscript> {
+        self.syntax
+            .children()
+            .filter_map(|node| {
+                <PythonSubscript as rezel_common::TypedNode>::downcast_from(node).ok()
+            })
+            .nth(0)
+    }
+}
+#[derive(Clone, Debug)]
+pub struct PythonSubscript {
+    syntax: rezel_common::SyntaxNode,
+}
+impl rezel_common::TypedNode for PythonSubscript {
+    type Language = PythonLanguage;
+    fn downcast_from(
+        node: rezel_common::SyntaxNode,
+    ) -> Result<Self, rezel_common::SyntaxNode> {
+        let kind = <PythonLanguage as rezel_common::SyntaxLanguage>::kind(&node);
+        if kind == Some(PythonKind::Subscript) {
+            Ok(Self { syntax: node })
+        } else {
+            Err(node)
+        }
+    }
+    fn syntax(&self) -> &rezel_common::SyntaxNode {
+        &self.syntax
+    }
+    fn into_syntax(self) -> rezel_common::SyntaxNode {
+        self.syntax
+    }
+}
+impl PythonSubscript {
+    #[must_use]
+    pub fn slices(&self) -> rezel_common::TypedChildren<PythonSlice> {
+        rezel_common::TypedChildren::new(self.syntax.children())
     }
 }
 #[derive(Clone, Debug)]

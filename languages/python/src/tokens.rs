@@ -67,7 +67,7 @@ const REDUCE_CONTEXT_TERMS: &[u16] = &[
     terms::ParamList,
     terms::ArrayExpression,
     terms::ArrayComprehensionExpression,
-    terms::subscript,
+    terms::Subscript,
     terms::SetExpression,
     terms::SetComprehensionExpression,
     terms::FormatString,
@@ -524,7 +524,7 @@ fn is_bracketed_node(term: u16) -> bool {
             | terms::ParamList
             | terms::ArrayExpression
             | terms::ArrayComprehensionExpression
-            | terms::subscript
+            | terms::Subscript
             | terms::SetExpression
             | terms::SetComprehensionExpression
             | terms::FormatString
