@@ -3,6 +3,8 @@
 ## @lezer/java
 
 The production grammar is derived from `@lezer/java` 1.1.4.
+The maintained highlighter also incorporates the annotation and modifier
+selectors from commit `9a0d9c00d3f05464a557fbe95e7bb2b37d1fc36a`.
 
 Source: <https://code.haverbeke.berlin/lezer/java>
 Commit: `f8302ee35f5c4c7a1a3b63e70c802d977871e9bc`

@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "repository": "https://code.haverbeke.berlin/lezer/java",
-  "commit": "f8302ee35f5c4c7a1a3b63e70c802d977871e9bc",
+  "commit": "9a0d9c00d3f05464a557fbe95e7bb2b37d1fc36a",
   "source": "src/highlight.js",
-  "blob_oid": "4287a9a75122233957cdb84de2890916154f0b6b",
+  "blob_oid": "c6a21ccd22eb492cd96f59a33b9b4dd52ac36273",
   "symbols": [
     "javaHighlighting"
   ]

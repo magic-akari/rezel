@@ -22,7 +22,11 @@ pub(crate) fn java_highlighting() -> NodePropSource {
                 TagSet::from(tags.control_keyword),
             ),
             (
-                "requires exports opens uses provides public private protected static transitive abstract final strictfp synchronized native transient volatile throws sealed non permits",
+                "requires exports opens uses provides public private protected static transitive abstract final strictfp synchronized native transient volatile throws permits",
+                TagSet::from(tags.modifier),
+            ),
+            (
+                "Modifiers/sealed LocalTypeModifiers/sealed NonSealedModifier/...",
                 TagSet::from(tags.modifier),
             ),
             ("IntegerLiteral", TagSet::from(tags.integer)),
@@ -38,6 +42,14 @@ pub(crate) fn java_highlighting() -> NodePropSource {
             ),
             ("TypeName", TagSet::from(tags.type_name)),
             ("Identifier", TagSet::from(tags.variable_name)),
+            (
+                "Annotation/Identifier MarkerAnnotation/Identifier",
+                TagSet::from(tags.annotation),
+            ),
+            (
+                "Annotation/ScopedIdentifier/... MarkerAnnotation/ScopedIdentifier/...",
+                TagSet::from(tags.annotation),
+            ),
             (
                 "MethodName/Identifier",
                 TagSet::from(tags.function.apply(tags.variable_name)),
