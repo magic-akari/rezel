@@ -5,8 +5,8 @@ name = "rezel-highlight"
 source_root = "crates/rezel-highlight/src"
 
 [upstream]
-repository = "https://github.com/lezer-parser/highlight"
-commit = "37e3eef517edd8e8dc8790419d04b61a7ac28420"
+repository = "https://code.haverbeke.berlin/lezer/highlight"
+commit = "411321ba47cffc8845e79e1a3c773e0bcaf8b5b5"
 
 [[snapshot]]
 source = "src/highlight.ts"
@@ -56,6 +56,7 @@ upstream_symbols = [
 ]
 invariant = "Selector parsing, parent contexts, wildcard depth, inheritance, opaque nodes, rule combination, tag fallback, scope filtering, and stable classes match the pinned package."
 representation = "Fallible Rust construction replaces JavaScript RangeError, NodeProp stores immutable rule vectors instead of linked rules, and trait objects replace structural Highlighter objects."
+evidence_files = ["crates/rezel-highlight/tests/style.rs"]
 
 [[scope]]
 rust_file = "highlight.rs"

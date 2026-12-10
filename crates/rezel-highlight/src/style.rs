@@ -111,7 +111,8 @@ impl StyleMatch {
 /// source.
 ///
 /// Selector entries preserve input order. Each value may be one tag or an
-/// ordered [`TagSet`].
+/// ordered [`TagSet`]. When sources are combined, deeper contexts match first
+/// and later sources take precedence at equal depth.
 ///
 /// # Errors
 ///
@@ -194,7 +195,7 @@ fn combine_rule_sets(left: &RuleSet, right: &RuleSet) -> RuleSet {
     while left_index < left.0.len() || right_index < right.0.len() {
         let take_right = left_index == left.0.len()
             || (right_index < right.0.len()
-                && left.0[left_index].depth() >= right.0[right_index].depth());
+                && left.0[left_index].depth() <= right.0[right_index].depth());
         let rule = if take_right {
             let rule = right.0[right_index].clone();
             right_index += 1;

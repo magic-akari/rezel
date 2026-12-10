@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "repository": "https://github.com/lezer-parser/highlight",
-  "commit": "37e3eef517edd8e8dc8790419d04b61a7ac28420",
+  "repository": "https://code.haverbeke.berlin/lezer/highlight",
+  "commit": "411321ba47cffc8845e79e1a3c773e0bcaf8b5b5",
   "source": "src/highlight.ts",
-  "blob_oid": "dd7cafc80baf0179ac172d1e29b34dcf62e72c6e",
+  "blob_oid": "65d3546cd867246d0575fe7230a290ca931c1dd5",
   "symbols": [
     "HighlightBuilder",
     "HighlightBuilder.class",

@@ -3,10 +3,10 @@
 ## @lezer/highlight
 
 This crate is a source-aligned Rust rewrite of the supported behavior in
-`@lezer/highlight` 1.2.3 at commit
-`37e3eef517edd8e8dc8790419d04b61a7ac28420`.
+`@lezer/highlight` 1.2.5 at commit
+`411321ba47cffc8845e79e1a3c773e0bcaf8b5b5`.
 
-Source: <https://github.com/lezer-parser/highlight>
+Source: <https://code.haverbeke.berlin/lezer/highlight>
 
 ```text
 MIT License
